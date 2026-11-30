@@ -1,9 +1,11 @@
 import { RomajiTable, katakanaToHiragana } from './converter';
 
-export type TableID = 'reiwa7' | 'showa29-table1' | 'showa29-table2';
+export type TableID = 'reiwa' | 'showa1' | 'showa2' | 'nihon' | 'hepburn';
 export const DEFAULT_TABLE_ID: TableID = 'reiwa7';
 
-const REIWA7: RomajiTable = {
+//直音
+const CHOKUON: RomajiTable = {
+	//清音
 	あ: 'a',
 	い: 'i',
 	う: 'u',
@@ -49,6 +51,7 @@ const REIWA7: RomajiTable = {
 	ろ: 'ro',
 	わ: 'wa',
 	を: 'o',
+	//濁音
 	が: 'ga',
 	ぎ: 'gi',
 	ぐ: 'gu',
@@ -69,11 +72,17 @@ const REIWA7: RomajiTable = {
 	ぶ: 'bu',
 	べ: 'be',
 	ぼ: 'bo',
+	//半濁音
 	ぱ: 'pa',
 	ぴ: 'pi',
 	ぷ: 'pu',
 	ぺ: 'pe',
 	ぽ: 'po',
+};
+
+//拗音
+const YOUON: RomajiTable = {
+	//清音
 	きゃ: 'kya',
 	きゅ: 'kyu',
 	きょ: 'kyo',
@@ -95,6 +104,7 @@ const REIWA7: RomajiTable = {
 	りゃ: 'rya',
 	りゅ: 'ryu',
 	りょ: 'ryo',
+	//濁音
 	ぎゃ: 'gya',
 	ぎゅ: 'gyu',
 	ぎょ: 'gyo',
@@ -107,27 +117,51 @@ const REIWA7: RomajiTable = {
 	びゃ: 'bya',
 	びゅ: 'byu',
 	びょ: 'byo',
+	//半濁音
 	ぴゃ: 'pya',
 	ぴゅ: 'pyu',
 	ぴょ: 'pyo',
-	ん: 'n',
 };
 
-const SHOWA29_TABLE1_OVERRIDES: RomajiTable = {
+//合拗音
+const GOUYOUON: RomajiTable = {
+	くゎ: 'kwa',
+	ぐゎ: 'gwa',
+};
+
+//ローマ字のつづり方（令和7年12月22日内閣告示第4号）
+//https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html
+const REIWA: RomajiTable = {
+	...CHOKUON,
+	...YOUON,
+};
+
+//ローマ字のつづり方（昭和29年12月9日内閣告示第1号）
+//https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html
+
+//訓令式第1表
+//https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/honbun.html
+const SHOWA1: RomajiTable = {
+	...REIWA,
+
+	//直音清音
 	し: 'si',
 	ち: 'ti',
 	つ: 'tu',
 	ふ: 'hu',
-	を: 'o',
+	ゐ: 'i',
+	ゑ: 'e',
+	//直音濁音
 	じ: 'zi',
 	ぢ: 'zi',
-	づ: 'zu',
+	//拗音清音
 	しゃ: 'sya',
 	しゅ: 'syu',
 	しょ: 'syo',
 	ちゃ: 'tya',
 	ちゅ: 'tyu',
 	ちょ: 'tyo',
+	//拗音濁音
 	じゃ: 'zya',
 	じゅ: 'zyu',
 	じょ: 'zyo',
@@ -136,42 +170,96 @@ const SHOWA29_TABLE1_OVERRIDES: RomajiTable = {
 	ぢょ: 'zyo',
 };
 
-const SHOWA29_TABLE2_OVERRIDES: RomajiTable = {
-	し: 'shi',
-	ち: 'chi',
-	つ: 'tsu',
-	ふ: 'fu',
+//訓令式第2表
+//https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/honbun.html
+const SHOWA2: RomajiTable = {
+	...REIWA,
+	...GOUYOUON,
+
+	//直音清音
+	ゐ: 'i',
+	ゑ: 'e',
 	を: 'wo',
-	じ: 'ji',
+	//直音濁音
 	ぢ: 'di',
 	づ: 'du',
-	しゃ: 'sha',
-	しゅ: 'shu',
-	しょ: 'sho',
-	ちゃ: 'cha',
-	ちゅ: 'chu',
-	ちょ: 'cho',
-	じゃ: 'ja',
-	じゅ: 'ju',
-	じょ: 'jo',
+	//拗音濁音
 	ぢゃ: 'dya',
 	ぢゅ: 'dyu',
 	ぢょ: 'dyo',
-	くゎ: 'kwa',
-	ぐゎ: 'gwa',
+};
+
+//日本式
+//https://ja.wikipedia.org/wiki/日本式ローマ字
+const NIHON: RomajiTable = {
+	...REIWA,
+	...GOUYOUON,
+
+	//直音清音
+	し: 'si',
+	ち: 'ti',
+	つ: 'tu',
+	ふ: 'hu',
+	ゐ: 'wi',
+	ゑ: 'we',
+	を: 'wo',
+	//直音濁音
+	じ: 'zi',
+	ぢ: 'di',
+	づ: 'du',
+	//拗音清音
+	しゃ: 'sya',
+	しゅ: 'syu',
+	しょ: 'syo',
+	ちゃ: 'tya',
+	ちゅ: 'tyu',
+	ちょ: 'tyo',
+	//拗音濁音
+	じゃ: 'zya',
+	じゅ: 'zyu',
+	じょ: 'zyo',
+	ぢゃ: 'dya',
+	ぢゅ: 'dyu',
+	ぢょ: 'dyo',
+};
+
+//ヘボン式
+//https://ja.wikipedia.org/wiki/ヘボン式ローマ字
+//https://en.wikisource.org/wiki/A_Japanese-English_and_English-Japanese_Dictionary
+const HEPBURN: RomajiTable = {
+	...REIWA,
+	...GOUYOUON,
+
+	//直音清音
+	ゐ: 'i',
+	ゑ: 'e',
 };
 
 export const TABLES: Record<TableID, { label: string; shortLabel: string; table: RomajiTable }> = {
-	reiwa7: { label: '2025 Guideline (Reiwa 7)', shortLabel: '2025', table: REIWA7 },
-	'showa29-table1': {
-		label: '1954 Table 1 (Kunrei-shiki)',
-		shortLabel: '1954 Table 1',
-		table: { ...REIWA7, ...SHOWA29_TABLE1_OVERRIDES },
+	reiwa: {
+		label: 'Kunrei-shiki (2025)',
+		shortLabel: '訓令式令和7年',
+		table: REIWA,
 	},
-	'showa29-table2': {
-		label: '1954 Table 2 (Hepburn / Nihon-shiki)',
-		shortLabel: '1954 Table 2',
-		table: { ...REIWA7, ...SHOWA29_TABLE2_OVERRIDES },
+	showa1: {
+		label: 'Kunrei-shiki (1954) Table 1',
+		shortLabel: '訓令式昭和29年第1表',
+		table: SHOWA1,
+	},
+	showa2: {
+		label: 'Kunrei-shiki (1954) Table 2',
+		shortLabel: '訓令式昭和29年第2表',
+		table: SHOWA2,
+	},
+	nihon: {
+		label: 'Nihon-shiki',
+		shortLabel: '日本式',
+		table: NIHON,
+	},
+	hepburn: {
+		label: 'Hepburn-style',
+		shortLabel: 'ヘボン式',
+		table: HEPBURN,
 	},
 };
 
