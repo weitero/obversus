@@ -21,7 +21,7 @@ export default class KanaRomajiPlugin extends Plugin {
 				for (const id of TABLE_IDS) {
 					menu.addItem((item) =>
 						item
-							.setTitle(`To romaji (${TABLES[id].label})`)
+							.setTitle(`To romaji - ${TABLES[id].label}`)
 							.setIcon('languages')
 							.setSection('obversus')
 							.onClick(() => this.convertInEditor(editor, id)),
