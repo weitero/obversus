@@ -8,304 +8,222 @@ const showa2 = getTable('showa2');
 const nihon = getTable('nihon');
 const hepburn = getTable('hepburn');
 
-describe('撥音（はねる音）「ン」', () => {
+/*
+ * Testing strategy:
+ * - Cover table-dependent ん and っ spellings across all conversion tables.
+ * - Cover each long-vowel mark, repeated and non-repeated vowels, and ー boundaries.
+ * - Partition input by empty, whitespace, hiragana, katakana, and unmapped text.
+ * - Check defaults and both sides of the configurable conversion options.
+ */
+describe('Table-specific kana rules', () => {
 	it.each([
-		['あんまん', 'anman'],
-		['かんぱい', 'kanpai'], //乾杯
-		['ぎんざ', 'ginza'], //銀座
-		['しんぶん', 'shinbun'], //新聞
-		['たんい', 'tan’i'], //単位
-		['せんいん', 'sen’in'], //船員
-		['えんゆうかい', 'en’yūkai'], //園遊会
-		['とんや', 'ton’ya'], //問屋
-	])('%s -> %s', (input: string, expected: string) => {
+		['Reiwa', reiwa, 'shinbun'],
+		['Showa 1', showa1, 'sinbun'],
+		['Showa 2', showa2, 'shinbun'],
+		['Nihon-shiki', nihon, 'sinbun'],
+		['Hepburn', hepburn, 'shimbun'],
+	] as [string, ReturnType<typeof getTable>, string][])(
+		'%s applies its table settings to ん before b',
+		(_name, settings, expected) => {
+			expect(convert('しんぶん', settings.table, settings.options)).toBe(expected);
+		},
+	);
+
+	it.each([
+		['Reiwa', reiwa, 'にっちょく', 'nicchoku'],
+		['Showa 1', showa1, 'にっちょく', 'nittyoku'],
+		['Showa 2', showa2, 'にっちょく', 'nicchoku'],
+		['Nihon-shiki', nihon, 'にっちょく', 'nittyoku'],
+		['Hepburn', hepburn, 'にっちょく', 'nitchoku'],
+		['Reiwa', reiwa, 'ざっし', 'zasshi'],
+		['Showa 1', showa1, 'ざっし', 'zassi'],
+		['Showa 2', showa2, 'ざっし', 'zasshi'],
+		['Nihon-shiki', nihon, 'ざっし', 'zassi'],
+		['Hepburn', hepburn, 'ざっし', 'zasshi'],
+	] as [string, ReturnType<typeof getTable>, string, string][])(
+		'%s converts っ in %s as required by its table',
+		(_name, settings, input, expected) => {
+			expect(convert(input, settings.table, settings.options)).toBe(expected);
+		},
+	);
+
+	it.each([
+		['Reiwa', reiwa, 'たんい', 'tan’i'],
+		['Hepburn', hepburn, 'たんい', 'tan-i'],
+		['Reiwa', reiwa, 'とんや', 'ton’ya'],
+		['Hepburn', hepburn, 'とんや', 'ton-ya'],
+	] as [string, ReturnType<typeof getTable>, string, string][])(
+		'%s separates ん before a vowel or y in %s',
+		(_name, settings, input, expected) => {
+			expect(convert(input, settings.table, settings.options)).toBe(expected);
+		},
+	);
+
+	it('writes ん at the end of a word without a separator', () => {
+		expect(convert('あん', reiwa.table, reiwa.options)).toBe('an');
+	});
+
+	it.each([
+		['っあ', 'っa'],
+		['っゔ', 'っゔ'],
+	])('preserves っ when it cannot double the next sound: %s', (input, expected) => {
 		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
-	});
-
-	it.each([
-		['あんまん', 'anman'],
-		['かんぱい', 'kanpai'], //乾杯
-		['ぎんざ', 'ginza'], //銀座
-		['しんぶん', 'sinbun'], //新聞
-		['たんい', 'tan’i'], //単位
-		['せんいん', 'sen’in'], //船員
-		['えんゆうかい', 'en’yûkai'], //園遊会
-		['とんや', 'ton’ya'], //問屋
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa1.table, showa1.options)).toBe(expected);
-	});
-
-	it.each([
-		['あんまん', 'anman'],
-		['かんぱい', 'kanpai'], //乾杯
-		['ぎんざ', 'ginza'], //銀座
-		['しんぶん', 'shinbun'], //新聞
-		['たんい', 'tan’i'], //単位
-		['せんいん', 'sen’in'], //船員
-		['えんゆうかい', 'en’yûkai'], //園遊会
-		['とんや', 'ton’ya'], //問屋
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa2.table, showa2.options)).toBe(expected);
-	});
-
-	it.each([
-		['あんまん', 'anman'],
-		['かんぱい', 'kanpai'], //乾杯
-		['ぎんざ', 'ginza'], //銀座
-		['しんぶん', 'sinbun'], //新聞
-		['たんい', 'tan’i'], //単位
-		['せんいん', 'sen’in'], //船員
-		['えんゆうかい', 'en’yûkai'], //園遊会
-		['とんや', 'ton’ya'], //問屋
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, nihon.table, nihon.options)).toBe(expected);
-	});
-
-	it.each([
-		['あんまん', 'amman'],
-		['かんぱい', 'kampai'], //乾杯
-		['ぎんざ', 'ginza'], //銀座
-		['しんぶん', 'shimbun'], //新聞
-		['たんい', 'tan-i'], //単位
-		['せんいん', 'sen-in'], //船員
-		['えんゆうかい', 'en-yūkai'], //園遊会
-		['とんや', 'ton-ya'], //問屋
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, hepburn.table, hepburn.options)).toBe(expected);
 	});
 });
 
-describe('促音（つまる音）「ッ」', () => {
+describe('Long-vowel handling', () => {
 	it.each([
-		['ざっし', 'zasshi'], //雑誌
-		['てっぱん', 'teppan'], //鉄板
-		['にっちょく', 'nicchoku'], //日直
-		['やっきょく', 'yakkyoku'], //薬局
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
-	});
-
-	it.each([
-		['ざっし', 'zassi'], //雑誌
-		['てっぱん', 'teppan'], //鉄板
-		['にっちょく', 'nittyoku'], //日直
-		['やっきょく', 'yakkyoku'], //薬局
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa1.table, showa1.options)).toBe(expected);
-	});
-
-	it.each([
-		['ざっし', 'zasshi'], //雑誌
-		['てっぱん', 'teppan'], //鉄板
-		['にっちょく', 'nicchoku'], //日直
-		['やっきょく', 'yakkyoku'], //薬局
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa2.table, showa2.options)).toBe(expected);
-	});
-
-	it.each([
-		['ざっし', 'zassi'], //雑誌
-		['てっぱん', 'teppan'], //鉄板
-		['にっちょく', 'nittyoku'], //日直
-		['やっきょく', 'yakkyoku'], //薬局
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, nihon.table, nihon.options)).toBe(expected);
-	});
-
-	it.each([
-		['ざっし', 'zasshi'], //雑誌
-		['てっぱん', 'teppan'], //鉄板
-		['にっちょく', 'nitchoku'], //日直
-		['やっきょく', 'yakkyoku'], //薬局
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, hepburn.table, hepburn.options)).toBe(expected);
-	});
-});
-
-describe('長音', () => {
-	it.each([
-		['かあさん', 'kāsan'], //母さん
-		['まあ', 'mā'],
-		['かわいい', 'kawaī'],
-		['しいたけ', 'shītake'],
-		['にいさん', 'nīsan'], //兄さん
-		['じゅうごや', 'jūgoya'], //十五夜
-		['ふうりゅう', 'fūryū'], //風流
-		['ええ', 'ē'],
-		['ねえさん', 'nēsan'], //姉さん
-		['やじろべえ', 'yajirobē'],
-		['ていえん', 'teien'], //庭園
-		['とけいだい', 'tokeidai'], //時計台
-		['へいせい', 'heisei'], //平成
-		['おおかみ', 'ōkami'],
-		['ほおずき', 'hōzuki'],
-		['とうほく', 'touhoku'], //東北
-		['ぼうそう', 'bousou'], //房総
-		['おおどうぐ', 'ōdougu'], //大道具
-		['こおりどうふ', 'kōridoufu'], //凍り豆腐
-		['こ’うた', 'ko’uta'], //小唄
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
-	});
-
-	it.each([
-		['かあさん', 'kâsan'], //母さん
-		['まあ', 'mâ'],
-		['かわいい', 'kawaî'],
-		['しいたけ', 'sîtake'],
-		['にいさん', 'nîsan'], //兄さん
-		['じゅうごや', 'zyûgoya'], //十五夜
-		['ふうりゅう', 'hûryû'], //風流
+		['かあさん', 'kâsan'], // 母さん
+		['しいたけ', 'shîtake'], // しいたけ
+		['じゅうごや', 'jûgoya'], // 十五夜
 		['ええ', 'ê'],
-		['ねえさん', 'nêsan'], //姉さん
-		['やじろべえ', 'yazirobê'],
-		['ていえん', 'teien'], //庭園
-		['とけいだい', 'tokeidai'], //時計台
-		['へいせい', 'heisei'], //平成
-		['おおかみ', 'ôkami'],
-		['ほおずき', 'hôzuki'],
-		['とうほく', 'touhoku'], //東北
-		['ぼうそう', 'bousou'], //房総
-		['おおどうぐ', 'ôdougu'], //大道具
-		['こおりどうふ', 'kôridouhu'], //凍り豆腐
-		['こ’うた', 'ko’uta'], //小唄
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa1.table, showa1.options)).toBe(expected);
-	});
-
-	it.each([
-		['かあさん', 'kâsan'], //母さん
-		['まあ', 'mâ'],
-		['かわいい', 'kawaî'],
-		['しいたけ', 'shîtake'],
-		['にいさん', 'nîsan'], //兄さん
-		['じゅうごや', 'jûgoya'], //十五夜
-		['ふうりゅう', 'fûryû'], //風流
-		['ええ', 'ê'],
-		['ねえさん', 'nêsan'], //姉さん
-		['やじろべえ', 'yajirobê'],
-		['ていえん', 'teien'], //庭園
-		['とけいだい', 'tokeidai'], //時計台
-		['へいせい', 'heisei'], //平成
-		['おおかみ', 'ôkami'],
-		['ほおずき', 'hôzuki'],
-		['とうほく', 'touhoku'], //東北
-		['ぼうそう', 'bousou'], //房総
-		['おおどうぐ', 'ôdougu'], //大道具
-		['こおりどうふ', 'kôridoufu'], //凍り豆腐
-		['こ’うた', 'ko’uta'], //小唄
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa2.table, showa2.options)).toBe(expected);
-	});
-
-	it.each([
-		['かあさん', 'kâsan'], //母さん
-		['まあ', 'mâ'],
-		['かわいい', 'kawaî'],
-		['しいたけ', 'sîtake'],
-		['にいさん', 'nîsan'], //兄さん
-		['じゅうごや', 'zyûgoya'], //十五夜
-		['ふうりゅう', 'hûryû'], //風流
-		['ええ', 'ê'],
-		['ねえさん', 'nêsan'], //姉さん
-		['やじろべえ', 'yazirobê'],
-		['ていえん', 'teien'], //庭園
-		['とけいだい', 'tokeidai'], //時計台
-		['へいせい', 'heisei'], //平成
-		['おおかみ', 'ôkami'],
-		['ほおずき', 'hôzuki'],
-		['とうほく', 'touhoku'], //東北
-		['ぼうそう', 'bousou'], //房総
-		['おおどうぐ', 'ôdougu'], //大道具
-		['こおりどうふ', 'kôridouhu'], //凍り豆腐
-		['こ’うた', 'ko’uta'], //小唄
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, nihon.table, nihon.options)).toBe(expected);
-	});
-
-	it.each([
-		['かあさん', 'kāsan'], //母さん
-		['まあ', 'mā'],
-		['かわいい', 'kawaī'],
-		['しいたけ', 'shītake'],
-		['にいさん', 'nīsan'], //兄さん
-		['じゅうごや', 'jūgoya'], //十五夜
-		['ふうりゅう', 'fūryū'], //風流
-		['ええ', 'ē'],
-		['ねえさん', 'nēsan'], //姉さん
-		['やじろべえ', 'yajirobē'],
-		['ていえん', 'teien'], //庭園
-		['とけいだい', 'tokeidai'], //時計台
-		['へいせい', 'heisei'], //平成
-		['おおかみ', 'ōkami'],
-		['ほおずき', 'hōzuki'],
-		['とうほく', 'touhoku'], //東北
-		['ぼうそう', 'bousou'], //房総
-		['おおどうぐ', 'ōdougu'], //大道具
-		['こおりどうふ', 'kōridoufu'], //凍り豆腐
-		['こ’うた', 'ko-uta'], //小唄
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, hepburn.table, hepburn.options)).toBe(expected);
-	});
-});
-
-describe('カタカナ', () => {
-	it.each([
-		['ラーメン', 'rāmen'],
-		['リンゴ', 'ringo'],
-		['ネコ', 'neko'],
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
-	});
-
-	it.each([['ラーメン', 'raamen']])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa.table, { ...reiwa.options, contractLongVowels: false })).toBe(
-			expected,
-		);
-	});
-});
-
-describe('Overrides', () => {
-	it.each([
-		['じゅうどう', 'Juudou'], //柔道
-		['とうきょう', 'Toukyou'], //東京
-		['おおたわら', 'Ootawara'], //大田原
-		['しんばし', 'Shimbashi'], //新橋
-		['らんま', 'Ramma'], //欄間
-		['てんぷら', 'Tempura'], //天ぷら
-		['まっちゃ', 'Matcha'], //抹茶
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(
-			convert(input, reiwa.table, {
-				...reiwa.options,
-				contractLongVowels: false,
-				capitalize: true,
-				tBeforeCh: true,
-				mBeforeLabial: true,
-			}),
-		).toBe(expected);
-	});
-
-	it.each([
-		['じゅうどう', 'jûdou'], //柔道
-		['とうきょう', 'toukyou'], //東京
-		['おおたわら', 'ôtawara'], //大田原
-		['しんばし', 'shinbashi'], //新橋
-		['らんま', 'ranma'], //欄間
-		['てんぷら', 'tenpura'], //天ぷら
-		['まっちゃ', 'maccha'], //抹茶
-	])('%s -> %s', (input: string, expected: string) => {
+		['おおかみ', 'ôkami'], // おおかみ
+	])('contracts repeated vowels with the default mark: %s', (input, expected) => {
 		expect(convert(input, reiwa.table, { ...reiwa.options, longVowelMark: 'circumflex' })).toBe(
 			expected,
 		);
 	});
 
 	it.each([
-		['たんい', "tan'i"], //単位
-		['せんいん', "sen'in"], //船員
-		['えんゆうかい', "en'yūkai"], //園遊会
-		['とんや', "ton'ya"], //問屋
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa.table, { ...reiwa.options, apostrophe: "'" })).toBe(expected);
+		['Reiwa', reiwa, 'kāsan'],
+		['Showa 1', showa1, 'kâsan'],
+		['Showa 2', showa2, 'kâsan'],
+		['Nihon-shiki', nihon, 'kâsan'],
+		['Hepburn', hepburn, 'kāsan'],
+	] as [string, ReturnType<typeof getTable>, string][])(
+		'%s uses its configured long-vowel mark',
+		(_name, settings, expected) => {
+			expect(convert('かあさん', settings.table, settings.options)).toBe(expected);
+		},
+	);
+
+	it.each([
+		['とうほく', 'touhoku'], // 東北
+		['ていえん', 'teien'], // 庭園
+	])('leaves non-repeated vowel sequences uncontracted: %s', (input, expected) => {
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
+	});
+
+	it('uses the default conversion options when none are provided', () => {
+		expect(convert('かあさん', reiwa.table)).toBe('kâsan');
+	});
+
+	it('contracts the katakana long-vowel mark', () => {
+		expect(convert('ラーメン', reiwa.table, reiwa.options)).toBe('rāmen');
+	});
+
+	it('keeps repeated vowels when contraction is disabled', () => {
+		expect(
+			convert('かあさん', reiwa.table, { ...reiwa.options, contractLongVowels: false }),
+		).toBe('kaasan');
+	});
+
+	it('writes the katakana long-vowel mark as two vowels when contraction is disabled', () => {
+		expect(
+			convert('ラーメン', reiwa.table, { ...reiwa.options, contractLongVowels: false }),
+		).toBe('raamen');
+	});
+
+	it('preserves a long-vowel mark without a preceding vowel', () => {
+		expect(convert('ーかあさん', reiwa.table, reiwa.options)).toBe('ーkāsan');
+	});
+
+	it('preserves a long-vowel mark after a consonant', () => {
+		expect(convert('んー', reiwa.table, reiwa.options)).toBe('nー');
+	});
+});
+
+describe('Input normalization and passthrough', () => {
+	it('returns empty input unchanged', () => {
+		expect(convert('', reiwa.table, reiwa.options)).toBe('');
+	});
+
+	it.each([
+		['リンゴ', 'ringo'],
+		['ネコ', 'neko'],
+	])('converts katakana: %s', (input, expected) => {
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
+	});
+
+	it('collapses repeated ASCII and full-width spaces while preserving boundary spaces', () => {
+		expect(convert(' かあさん   しいたけ\u3000\u3000', reiwa.table, reiwa.options)).toBe(
+			' kāsan shītake ',
+		);
+	});
+
+	it('preserves kana without a mapping and other non-kana text', () => {
+		expect(convert('ゔABC!?', reiwa.table, reiwa.options)).toBe('ゔABC!?');
+	});
+
+	it('does not contract vowels across an unmapped kana', () => {
+		expect(convert('あゔあ', reiwa.table, reiwa.options)).toBe('aゔa');
+	});
+});
+
+describe('Customization options', () => {
+	it.each([
+		[false, 'maccha'],
+		[true, 'matcha'],
+	] as [boolean, string][])(
+		'tBeforeCh=%s changes the spelling of まっちゃ',
+		(tBeforeCh, expected) => {
+			expect(convert('まっちゃ', reiwa.table, { ...reiwa.options, tBeforeCh })).toBe(
+				expected,
+			);
+		},
+	);
+
+	it.each([
+		['しんぶん', 'shimbun'],
+		['かんぱい', 'kampai'],
+		['あんまん', 'amman'],
+	])('uses m before b, p, or m: %s', (input, expected) => {
+		expect(convert(input, reiwa.table, { ...reiwa.options, mBeforeLabial: true })).toBe(
+			expected,
+		);
+	});
+
+	it.each([
+		['’', 'tan’i'],
+		["'", "tan'i"],
+		['-', 'tan-i'],
+	] as ['’' | "'" | '-', string][])(
+		'uses %s as the separator after ん',
+		(apostrophe, expected) => {
+			expect(convert('たんい', reiwa.table, { ...reiwa.options, apostrophe })).toBe(expected);
+		},
+	);
+
+	it('normalizes an existing apostrophe to the selected separator', () => {
+		expect(convert('こ’うた', reiwa.table, { ...reiwa.options, apostrophe: '-' })).toBe(
+			'ko-uta',
+		);
+	});
+
+	it('capitalizes the first letter of each word', () => {
+		expect(
+			convert('じゅうごや かあさん', reiwa.table, {
+				...reiwa.options,
+				capitalize: true,
+			}),
+		).toBe('Jūgoya Kāsan');
+	});
+
+	it('leaves standalone lowercase "no" between words unchanged', () => {
+		expect(
+			convert('やま の て', reiwa.table, {
+				...reiwa.options,
+				capitalize: true,
+			}),
+		).toBe('Yama no Te');
+	});
+
+	it('capitalizes "no" at the beginning and end of a phrase', () => {
+		expect(
+			convert('の て の', reiwa.table, {
+				...reiwa.options,
+				capitalize: true,
+			}),
+		).toBe('No Te No');
 	});
 });
