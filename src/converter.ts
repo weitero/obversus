@@ -142,5 +142,8 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 	}
 
 	const res = out.join('');
+	if (options.capitalize) {
+		return capitalize(res);
+	}
 	return res;
 }
