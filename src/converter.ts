@@ -60,6 +60,7 @@ export function capitalize(s: string) {
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
 	const contractLongVowels = options.contractLongVowels ?? true;
 	const marks = options.longVowelMark === 'circumflex' ? CIRCUMFLEX : MACRON;
+	const makeCapitalized = options.capitalize ?? true;
 	const apostrophe = options.apostrophe ?? '’';
 	const tBeforeCh = options.tBeforeCh ?? false;
 	const mBeforeLabial = options.mBeforeLabial ?? false;
@@ -142,7 +143,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 	}
 
 	const res = out.join('');
-	if (options.capitalize) {
+	if (makeCapitalized) {
 		return capitalize(res);
 	}
 	return res;
