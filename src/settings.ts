@@ -93,14 +93,17 @@ export class RomajiSettingTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
-			.setName('Use a plain apostrophe')
-			.setDesc("Write ' instead of ’ after ん before a vowel of y (tan'i instead of tan’i)")
-			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.plainApostrophe).onChange(async (value) => {
-					this.plugin.settings.plainApostrophe = value;
+			.setName('Apostrophe to use')
+			.setDesc("")
+			.addDropdown((dropdown) => {
+				dropdown.addOption('punctuation', 'Punctuation apostrophe (’)');
+				dropdown.addOption('typewriter', "Typewriter apostrophe (')");
+				dropdown.addOption('hyphen', 'Hyphen (-)');
+				dropdown.setValue(this.plugin.settings.apostrophe).onChange(async (value) => {
+					this.plugin.settings.apostrophe = value as Apostrophe;
 					await this.plugin.saveSettings();
-				}),
-			);
+				});
+			});
 
 		new Setting(containerEl)
 			.setName('Use t for っ before ch')

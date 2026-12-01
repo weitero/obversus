@@ -1,6 +1,6 @@
 import { App, Modal, Setting, TextComponent } from 'obsidian';
 import type { RomajiTable } from './converter';
-import { EXTENDED_TABLE, addEntry, removeEntry } from './tables';
+import { addEntry, removeEntry } from './tables';
 
 export class ExtendedTableModal extends Modal {
 	private table: RomajiTable;
@@ -77,7 +77,7 @@ export class ExtendedTableModal extends Modal {
 		new Setting(contentEl)
 			.addButton((button) =>
 				button.setButtonText('Restore defaults').onClick(async () => {
-					this.table = { ...EXTENDED_TABLE };
+					this.table = {};
 					await this.onSave(this.table);
 					this.messageEl.setText('Restored the default entries.');
 					this.renderList();

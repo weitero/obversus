@@ -1,7 +1,7 @@
 import { Editor, Notice, Plugin } from 'obsidian';
 import { capitalize, containsKana, convert } from './converter';
 import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab, TABLE_IDS } from './settings';
-import { DEFAULT_TABLE_ID, EXTENDED_TABLE, getTable, TableId, TABLES } from './tables';
+import { DEFAULT_TABLE_ID, getTable, TableId, TABLES } from './tables';
 
 export default class KanaRomajiPlugin extends Plugin {
 	settings: KanaRomajiSettings = { ...DEFAULT_SETTINGS };
@@ -55,7 +55,7 @@ export default class KanaRomajiPlugin extends Plugin {
 				contractLongVowels: this.settings.contractLongVowels,
 				longVowelMark: this.settings.longVowelMark,
 				capitalize: this.settings.capitalize,
-				apostrophe: this.settings.plainApostrophe ? "'" : '’',
+				apostrophe: this.settings.apostrophe,
 				tBeforeCh: this.settings.tBeforeCh,
 				mBeforeLabial: this.settings.mBeforeLabial,
 			},
@@ -135,7 +135,7 @@ export default class KanaRomajiPlugin extends Plugin {
 		}
 		const ext = this.settings.extendedTable;
 		if (typeof ext !== 'object' || ext === null) {
-			this.settings.extendedTable = { ...EXTENDED_TABLE };
+			this.settings.extendedTable = {};
 		}
 	}
 
