@@ -1,28 +1,23 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
-import { Apostrophe, LongVowelMark, RomajiTable } from './converter';
+import {
+	Apostrophe,
+	ConvertSettings,
+	DEFAULT_CONVERT_SETTINGS,
+	LongVowelMark,
+	RomajiTable,
+} from './converter';
 import { ExtendedTableModal } from './extended-table-modal';
 import type KanaRomajiPlugin from './main';
-import { DEFAULT_TABLE_ID, TableId, TABLES } from './tables';
+import { TableId, TABLES } from './tables';
 
-export interface KanaRomajiSettings {
+export interface KanaRomajiSettings extends ConvertSettings {
 	tableId: TableId;
-	contractLongVowels: boolean;
-	longVowelMark: LongVowelMark;
-	capitalize: boolean;
-	apostrophe: Apostrophe;
-	tBeforeCh: boolean;
-	mBeforeLabial: boolean;
 	extendedTable: RomajiTable;
 }
 
 export const DEFAULT_SETTINGS: KanaRomajiSettings = {
-	tableId: DEFAULT_TABLE_ID,
-	contractLongVowels: true,
-	longVowelMark: 'macron',
-	capitalize: false,
-	apostrophe: '’',
-	tBeforeCh: false,
-	mBeforeLabial: false,
+	...DEFAULT_CONVERT_SETTINGS,
+	tableId: 'nihon',
 	extendedTable: {},
 };
 
@@ -94,7 +89,7 @@ export class RomajiSettingTab extends PluginSettingTab {
 
 		new Setting(containerEl)
 			.setName('Apostrophe to use')
-			.setDesc("")
+			.setDesc('')
 			.addDropdown((dropdown) => {
 				dropdown.addOption('punctuation', 'Punctuation apostrophe (’)');
 				dropdown.addOption('typewriter', "Typewriter apostrophe (')");

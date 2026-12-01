@@ -2,14 +2,25 @@ export type RomajiTable = Record<string, string>;
 export type LongVowelMark = 'macron' | 'circumflex';
 export type Apostrophe = '’' | "'" | '-';
 
-export interface ConvertOptions {
-	contractLongVowels?: boolean;
-	longVowelMark?: LongVowelMark;
-	capitalize?: boolean;
-	apostrophe?: Apostrophe;
-	tBeforeCh?: boolean;
-	mBeforeLabial?: boolean;
+export interface ConvertSettings {
+	contractLongVowels: boolean;
+	longVowelMark: LongVowelMark;
+	capitalize: boolean;
+	apostrophe: Apostrophe;
+	tBeforeCh: boolean;
+	mBeforeLabial: boolean;
 }
+
+export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
+	contractLongVowels: true,
+	longVowelMark: 'circumflex',
+	capitalize: false,
+	apostrophe: "'",
+	tBeforeCh: false,
+	mBeforeLabial: false,
+};
+
+export type ConvertOptions = Partial<ConvertSettings>;
 
 const LONG_VOWEL_KANA: Record<string, string> = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
 const MACRON: Record<string, string> = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
