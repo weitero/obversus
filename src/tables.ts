@@ -1,4 +1,4 @@
-import { RomajiTable, katakanaToHiragana } from './converter';
+import { ConvertOptions, RomajiTable, katakanaToHiragana } from './converter';
 
 export type TableID = 'reiwa' | 'showa1' | 'showa2' | 'nihon' | 'hepburn';
 export const DEFAULT_TABLE_ID: TableID = 'nihon';
@@ -235,31 +235,74 @@ const HEPBURN: RomajiTable = {
 	ゑ: 'e',
 };
 
-export const TABLES: Record<TableID, { label: string; shortLabel: string; table: RomajiTable }> = {
+export const TABLES: Record<
+	TableID,
+	{ label: string; shortLabel: string; table: RomajiTable; options: ConvertOptions }
+> = {
 	reiwa: {
 		label: 'Kunrei-shiki (2025)',
 		shortLabel: '訓令式令和7年',
 		table: REIWA,
+		options: {
+			contractLongVowels: true,
+			longVowelMark: 'macron',
+			capitalize: false,
+			apostrophe: '’',
+			tBeforeCh: false,
+			mBeforeLabial: false,
+		},
 	},
 	showa1: {
 		label: 'Kunrei-shiki (1954) Table 1',
 		shortLabel: '訓令式昭和29年第1表',
 		table: SHOWA1,
+		options: {
+			contractLongVowels: true,
+			longVowelMark: 'circumflex',
+			capitalize: false,
+			apostrophe: '’',
+			tBeforeCh: false,
+			mBeforeLabial: false,
+		},
 	},
 	showa2: {
 		label: 'Kunrei-shiki (1954) Table 2',
 		shortLabel: '訓令式昭和29年第2表',
 		table: SHOWA2,
+		options: {
+			contractLongVowels: true,
+			longVowelMark: 'circumflex',
+			capitalize: false,
+			apostrophe: '’',
+			tBeforeCh: false,
+			mBeforeLabial: false,
+		},
 	},
 	nihon: {
 		label: 'Nihon-shiki',
 		shortLabel: '日本式',
 		table: NIHON,
+		options: {
+			contractLongVowels: true,
+			longVowelMark: 'circumflex',
+			capitalize: false,
+			apostrophe: '’',
+			tBeforeCh: false,
+			mBeforeLabial: false,
+		},
 	},
 	hepburn: {
 		label: 'Hepburn-style',
 		shortLabel: 'ヘボン式',
 		table: HEPBURN,
+		options: {
+			contractLongVowels: true,
+			longVowelMark: 'macron',
+			capitalize: false,
+			apostrophe: '-',
+			tBeforeCh: true,
+			mBeforeLabial: true,
+		},
 	},
 };
 
