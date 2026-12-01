@@ -55,7 +55,6 @@ export default class KanaRomajiPlugin extends Plugin {
 				contractLongVowels: this.settings.contractLongVowels,
 				longVowelMark: this.settings.longVowelMark,
 				capitalize: this.settings.capitalize,
-				capitalizeKatakana: this.settings.capitalizeKatakana,
 				apostrophe: this.settings.plainApostrophe ? "'" : '’',
 				tBeforeCh: this.settings.tBeforeCh,
 				mBeforeLabial: this.settings.mBeforeLabial,

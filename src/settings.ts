@@ -9,7 +9,6 @@ export interface KanaRomajiSettings {
 	contractLongVowels: boolean;
 	longVowelMark: LongVowelMark;
 	capitalize: boolean;
-	capitalizeKatakana: boolean;
 	plainApostrophe: boolean;
 	tBeforeCh: boolean;
 	mBeforeLabial: boolean;
@@ -21,7 +20,6 @@ export const DEFAULT_SETTINGS: KanaRomajiSettings = {
 	contractLongVowels: true,
 	longVowelMark: 'macron',
 	capitalize: false,
-	capitalizeKatakana: true,
 	plainApostrophe: false,
 	tBeforeCh: false,
 	mBeforeLabial: false,
@@ -81,18 +79,6 @@ export class RomajiSettingTab extends PluginSettingTab {
 					await this.plugin.saveSettings();
 				});
 			});
-
-		new Setting(containerEl)
-			.setName('Capitalize katakana')
-			.setDesc(
-				'When the selection is all katakana (for example a name or loanword), capitalize the first letter of each word.',
-			)
-			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.capitalizeKatakana).onChange(async (value) => {
-					this.plugin.settings.capitalizeKatakana = value;
-					await this.plugin.saveSettings();
-				}),
-			);
 
 		new Setting(containerEl)
 			.setName('Capitalize each word')

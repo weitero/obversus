@@ -5,7 +5,6 @@ interface ConvertOptions {
 	contractLongVowels?: boolean;
 	longVowelMark?: LongVowelMark;
 	capitalize?: boolean;
-	capitalizeKatakana?: boolean;
 	apostrophe?: string;
 	tBeforeCh?: boolean;
 	mBeforeLabial?: boolean;
