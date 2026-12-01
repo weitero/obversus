@@ -1,5 +1,5 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
-import { LongVowelMark, RomajiTable } from './converter';
+import { Apostrophe, LongVowelMark, RomajiTable } from './converter';
 import { ExtendedTableModal } from './extended-table-modal';
 import type KanaRomajiPlugin from './main';
 import { DEFAULT_TABLE_ID, EXTENDED_TABLE, TableId, TABLES } from './tables';
@@ -9,7 +9,7 @@ export interface KanaRomajiSettings {
 	contractLongVowels: boolean;
 	longVowelMark: LongVowelMark;
 	capitalize: boolean;
-	plainApostrophe: boolean;
+	apostrophe: Apostrophe;
 	tBeforeCh: boolean;
 	mBeforeLabial: boolean;
 	extendedTable: RomajiTable;
@@ -20,7 +20,7 @@ export const DEFAULT_SETTINGS: KanaRomajiSettings = {
 	contractLongVowels: true,
 	longVowelMark: 'macron',
 	capitalize: false,
-	plainApostrophe: false,
+	apostrophe: '’',
 	tBeforeCh: false,
 	mBeforeLabial: false,
 	extendedTable: { ...EXTENDED_TABLE },
