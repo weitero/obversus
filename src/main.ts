@@ -1,7 +1,7 @@
 import { Editor, Notice, Plugin } from 'obsidian';
 import { capitalize, containsKana, convert } from './converter';
 import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab, TABLE_IDS } from './settings';
-import { DEFAULT_TABLE_ID, EXTENDED_TABLE, getTable, TableID, TABLES } from './tables';
+import { DEFAULT_TABLE_ID, EXTENDED_TABLE, getTable, TableId, TABLES } from './tables';
 
 export default class KanaRomajiPlugin extends Plugin {
 	settings: KanaRomajiSettings = { ...DEFAULT_SETTINGS };
@@ -47,7 +47,7 @@ export default class KanaRomajiPlugin extends Plugin {
 		this.addSettingTab(new RomajiSettingTab(this.app, this));
 	}
 
-	toRomaji(text: string, tableId: TableID = this.settings.tableId): string {
+	toRomaji(text: string, tableId: TableId = this.settings.tableId): string {
 		return convert(
 			text,
 			{ ...getTable(tableId).table, ...this.settings.extendedTable },
@@ -62,7 +62,7 @@ export default class KanaRomajiPlugin extends Plugin {
 		);
 	}
 
-	convertSelection(tableId?: TableID) {
+	convertSelection(tableId?: TableId) {
 		const active = activeDocument.activeElement;
 		const inNoteInput =
 			(active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) &&
@@ -83,7 +83,7 @@ export default class KanaRomajiPlugin extends Plugin {
 		}
 	}
 
-	private convertInEditor(editor: Editor | undefined, tableId?: TableID) {
+	private convertInEditor(editor: Editor | undefined, tableId?: TableId) {
 		const selection = editor?.getSelection();
 		if (!editor || !selection) {
 			new Notice('Select some kana characters first.');
@@ -92,7 +92,7 @@ export default class KanaRomajiPlugin extends Plugin {
 		editor.replaceSelection(this.toRomaji(selection, tableId));
 	}
 
-	private convertInInput(input: HTMLInputElement | HTMLTextAreaElement, tableId?: TableID) {
+	private convertInInput(input: HTMLInputElement | HTMLTextAreaElement, tableId?: TableId) {
 		const start = input.selectionStart ?? 0;
 		const end = input.selectionEnd ?? 0;
 		if (start === end) {
@@ -106,7 +106,7 @@ export default class KanaRomajiPlugin extends Plugin {
 		}
 	}
 
-	private convertInContentEditable(el: HTMLElement, tableId?: TableID) {
+	private convertInContentEditable(el: HTMLElement, tableId?: TableId) {
 		const selection = activeWindow.getSelection();
 		const text = selection?.toString() ?? '';
 		if (!selection || selection.isCollapsed || !text) {

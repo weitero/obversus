@@ -2,10 +2,10 @@ import { App, PluginSettingTab, Setting } from 'obsidian';
 import { LongVowelMark, RomajiTable } from './converter';
 import { ExtendedTableModal } from './extended-table-modal';
 import type KanaRomajiPlugin from './main';
-import { DEFAULT_TABLE_ID, EXTENDED_TABLE, TableID, TABLES } from './tables';
+import { DEFAULT_TABLE_ID, EXTENDED_TABLE, TableId, TABLES } from './tables';
 
 export interface KanaRomajiSettings {
-	tableId: TableID;
+	tableId: TableId;
 	contractLongVowels: boolean;
 	longVowelMark: LongVowelMark;
 	capitalize: boolean;
@@ -26,7 +26,7 @@ export const DEFAULT_SETTINGS: KanaRomajiSettings = {
 	extendedTable: { ...EXTENDED_TABLE },
 };
 
-export const TABLE_IDS = Object.keys(TABLES) as TableID[];
+export const TABLE_IDS = Object.keys(TABLES) as TableId[];
 
 export class RomajiSettingTab extends PluginSettingTab {
 	plugin: KanaRomajiPlugin;
@@ -50,7 +50,7 @@ export class RomajiSettingTab extends PluginSettingTab {
 				for (const id of TABLE_IDS) {
 					dropdown.addOption(id, TABLES[id].label);
 					dropdown.setValue(this.plugin.settings.tableId).onChange(async (value) => {
-						this.plugin.settings.tableId = value as TableID;
+						this.plugin.settings.tableId = value as TableId;
 						await this.plugin.saveSettings();
 					});
 				}

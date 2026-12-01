@@ -1,7 +1,7 @@
 import { ConvertOptions, RomajiTable, katakanaToHiragana } from './converter';
 
-export type TableID = 'reiwa' | 'showa1' | 'showa2' | 'nihon' | 'hepburn';
-export const DEFAULT_TABLE_ID: TableID = 'nihon';
+export type TableId = 'reiwa' | 'showa1' | 'showa2' | 'nihon' | 'hepburn';
+export const DEFAULT_TABLE_ID: TableId = 'nihon';
 
 //直音
 const CHOKUON: RomajiTable = {
@@ -236,7 +236,7 @@ const HEPBURN: RomajiTable = {
 };
 
 export const TABLES: Record<
-	TableID,
+	TableId,
 	{ label: string; shortLabel: string; table: RomajiTable; options: ConvertOptions }
 > = {
 	reiwa: {
@@ -306,7 +306,7 @@ export const TABLES: Record<
 	},
 };
 
-export function getTable(id: TableID) {
+export function getTable(id: TableId) {
 	return TABLES[id];
 }
 
