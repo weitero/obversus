@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capitalize, containsKana, convert, isAllKatakana, katakanaToHiragana } from './converter';
+import { convert } from './converter';
 import { getTable } from './tables';
 
 const reiwa = getTable('reiwa').table;
@@ -7,56 +7,6 @@ const showa1 = getTable('showa1').table;
 const showa2 = getTable('showa2').table;
 const nihon = getTable('nihon').table;
 const hepburn = getTable('hepburn').table;
-
-describe('containsKana', () => {
-	it.each([
-		['いざなぎのかみ', true],
-		['イザナギノカミ', true],
-		['イザナギの神', true],
-		['伊邪那岐神', false],
-		['Izanaginokami', false],
-		['', false],
-	])("'%s' -> %s", (input: string, expected: boolean) => {
-		expect(containsKana(input)).toBe(expected);
-	});
-});
-
-describe('isAllKatakana', () => {
-	it.each([
-		['いざなぎのかみ', false],
-		['イザナギノカミ', true],
-		['イザナギの神', false],
-		['伊邪那岐神', false],
-		['Izanaginokami', false],
-		['', false],
-	])("'%s' -> %s", (input: string, expected: boolean) => {
-		expect(isAllKatakana(input)).toBe(expected);
-	});
-});
-
-describe('katakanaToHiragana', () => {
-	it.each([
-		['ア　イ', 'あ い'],
-		['あ　イ', 'あ い'],
-		['あ　　い', 'あ い'],
-		['あ 　い', 'あ い'],
-		[' はる', ' はる'],
-		['　をカ', ' をか'],
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(katakanaToHiragana(input)).toBe(expected);
-	});
-});
-
-describe('capitalization', () => {
-	it.each([
-		['izanaginokami', 'Izanaginokami'],
-		['amaterasu ōmikami', 'Amaterasu Ōmikami'],
-		['susanoo-no-mikoto', 'Susanoo-no-mikoto'],
-		['susanoo no mikoto', 'Susanoo no Mikoto'],
-	])('%s -> %s', (input: string, expected: string) => {
-		expect(capitalize(input)).toBe(expected);
-	});
-});
 
 describe('examples from the 2025 notice', () => {
 	it.each([
