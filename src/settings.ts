@@ -8,7 +8,7 @@ import {
 } from './converter';
 import { ExtendedTableModal } from './extended-table-modal';
 import type KanaRomajiPlugin from './main';
-import { TableId, TABLES } from './tables';
+import { TableId, getAllTableIds, getTable } from './tables';
 
 export interface KanaRomajiSettings extends ConvertSettings {
 	tableId: TableId;
@@ -20,8 +20,6 @@ export const DEFAULT_SETTINGS: KanaRomajiSettings = {
 	tableId: 'nihon',
 	extendedTable: {},
 };
-
-export const TABLE_IDS = Object.keys(TABLES) as TableId[];
 
 export class RomajiSettingTab extends PluginSettingTab {
 	plugin: KanaRomajiPlugin;
@@ -42,8 +40,8 @@ export class RomajiSettingTab extends PluginSettingTab {
 				'Used by "to romaji" and "convert selection to romaji". The other entries always use their own table.',
 			)
 			.addDropdown((dropdown) => {
-				for (const id of TABLE_IDS) {
-					dropdown.addOption(id, TABLES[id].label);
+				for (const id of getAllTableIds()) {
+					dropdown.addOption(id, getTable(id).label);
 					dropdown.setValue(this.plugin.settings.tableId).onChange(async (value) => {
 						this.plugin.settings.tableId = value as TableId;
 						await this.plugin.saveSettings();

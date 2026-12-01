@@ -234,7 +234,7 @@ const HEPBURN: RomajiTable = {
 	ゑ: 'e',
 };
 
-export const TABLES: Record<
+const TABLES: Record<
 	TableId,
 	{ label: string; shortLabel: string; table: RomajiTable; options: ConvertOptions }
 > = {
@@ -307,6 +307,10 @@ export const TABLES: Record<
 
 export function getTable(id: TableId) {
 	return TABLES[id];
+}
+
+export function getAllTableIds() {
+	return Object.keys(TABLES) as TableId[];
 }
 
 export function addEntry(

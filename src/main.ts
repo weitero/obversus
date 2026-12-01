@@ -1,7 +1,7 @@
 import { Editor, Notice, Plugin } from 'obsidian';
 import { capitalize, containsKana, convert } from './converter';
-import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab, TABLE_IDS } from './settings';
-import { getTable, TableId, TABLES } from './tables';
+import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab } from './settings';
+import { getTable, TableId, getAllTableIds } from './tables';
 
 export default class KanaRomajiPlugin extends Plugin {
 	settings: KanaRomajiSettings = { ...DEFAULT_SETTINGS };
@@ -18,10 +18,10 @@ export default class KanaRomajiPlugin extends Plugin {
 		this.registerEvent(
 			this.app.workspace.on('editor-menu', (menu, editor) => {
 				if (!containsKana(editor.getSelection())) return;
-				for (const id of TABLE_IDS) {
+				for (const id of getAllTableIds()) {
 					menu.addItem((item) =>
 						item
-							.setTitle(`To romaji - ${TABLES[id].label}`)
+							.setTitle(`To romaji - ${getTable(id).label}`)
 							.setIcon('languages')
 							.setSection('obversus')
 							.onClick(() => this.convertInEditor(editor, id)),
@@ -116,7 +116,7 @@ export default class KanaRomajiPlugin extends Plugin {
 			...DEFAULT_SETTINGS,
 			...saved,
 		};
-		if (!(this.settings.tableId in TABLES)) {
+		if (!getAllTableIds().includes(this.settings.tableId)) {
 			this.settings.tableId = DEFAULT_SETTINGS.tableId;
 		}
 		const ext = this.settings.extendedTable;
