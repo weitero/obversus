@@ -31,7 +31,11 @@ export function katakanaToHiragana(s: string): string {
 		const c = ch.codePointAt(0)!;
 		r += c >= 0x30a1 && c <= 0x30f6 ? String.fromCodePoint(c - 0x60) : ch;
 	}
-	return r.replace(/[ \u3000]+/gu, ' ');
+	return r;
+}
+
+function normalizeSpaces(s: string): string {
+	return s.replace(/[ \u3000]+/gu, ' ');
 }
 
 export function capitalize(s: string) {
