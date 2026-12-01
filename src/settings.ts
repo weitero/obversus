@@ -83,7 +83,9 @@ export class RomajiSettingTab extends PluginSettingTab {
 
 		new Setting(containerEl)
 			.setName('Apostrophe to use')
-			.setDesc('')
+			.setDesc(
+				'Choose which apostrophe form to use. The apostrophe in the output will always be normalized into the selected one.',
+			)
 			.addDropdown((dropdown) => {
 				dropdown.addOption('’', 'Punctuation apostrophe (’)');
 				dropdown.addOption("'", "Typewriter apostrophe (')");
