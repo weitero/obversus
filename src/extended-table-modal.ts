@@ -4,8 +4,8 @@ import { addEntry, removeEntry } from './tables';
 
 export class ExtendedTableModal extends Modal {
 	private table: RomajiTable;
-	private onSave: (table: RomajiTable) => Promise<void>;
-	private onDone: () => void;
+	private readonly onSave: (table: RomajiTable) => Promise<void>;
+	private readonly onDone: () => void;
 	private listEl!: HTMLElement;
 	private messageEl!: HTMLElement;
 
