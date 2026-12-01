@@ -79,16 +79,16 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 	const tBeforeCh = options.tBeforeCh ?? false;
 	const mBeforeLabial = options.mBeforeLabial ?? false;
 
-	const text = normalizeSpaces(katakanaToHiragana(input));
+	const kana = normalizeSpaces(katakanaToHiragana(input));
 	const out: string[] = [];
 	let lastKana = -1;
 
 	let i = 0;
-	while (i < text.length) {
-		const ch = text[i]!;
+	while (i < kana.length) {
+		const ch = kana[i]!;
 
 		if (ch === 'っ') {
-			const next = lookup(i + 1, table, text);
+			const next = lookup(i + 1, table, kana);
 			const firstRomaji = next?.romaji[0];
 			if (firstRomaji && !isVowel(firstRomaji)) {
 				out.push(tBeforeCh && firstRomaji === 'c' ? 't' : firstRomaji);
@@ -124,7 +124,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		}
 
 		if (ch === 'ん') {
-			const next = lookup(i + 1, table, text);
+			const next = lookup(i + 1, table, kana);
 			out.push(
 				(mBeforeLabial && next && /^[bpm]/.test(next.romaji) ? 'm' : 'n') +
 					(next && /^[aiueoy]/.test(next.romaji) ? apostrophe : ''),
@@ -134,7 +134,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 			continue;
 		}
 
-		const m = lookup(i, table, text);
+		const m = lookup(i, table, kana);
 		if (m) {
 			out.push(m.romaji);
 			lastKana = out.length - 1;
