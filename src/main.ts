@@ -36,19 +36,22 @@ export default class KanaRomajiPlugin extends Plugin {
 
 	toRomaji(text: string, tableId: TableId = this.settings.tableId): string {
 		const t = getTable(tableId);
-		return convert(
-			text,
-			{ ...t.table, ...this.settings.extendedTable },
-			{
-				...t.options,
-				contractLongVowels: this.settings.contractLongVowels,
-				longVowelMark: this.settings.longVowelMark,
-				capitalize: this.settings.capitalize,
-				apostrophe: this.settings.apostrophe,
-				tBeforeCh: this.settings.tBeforeCh,
-				mBeforeLabial: this.settings.mBeforeLabial,
-			},
-		);
+		if (this.settings.customizationEnabled) {
+			return convert(
+				text,
+				{ ...t.table, ...this.settings.extendedTable },
+				{
+					...t.options,
+					contractLongVowels: this.settings.contractLongVowels,
+					longVowelMark: this.settings.longVowelMark,
+					capitalize: this.settings.capitalize,
+					apostrophe: this.settings.apostrophe,
+					tBeforeCh: this.settings.tBeforeCh,
+					mBeforeLabial: this.settings.mBeforeLabial,
+				},
+			);
+		}
+		return convert(text, { ...t.table, ...this.settings.extendedTable }, { ...t.options });
 	}
 
 	convertSelection(tableId?: TableId) {

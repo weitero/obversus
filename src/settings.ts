@@ -9,12 +9,14 @@ import { getAllTableIds, getTable } from './tables';
 export interface KanaRomajiSettings extends ConvertSettings {
 	tableId: TableId;
 	extendedTable: RomajiTable;
+	customizationEnabled: boolean;
 }
 
 export const DEFAULT_SETTINGS: KanaRomajiSettings = {
 	...DEFAULT_CONVERT_SETTINGS,
 	tableId: 'nihon',
 	extendedTable: {},
+	customizationEnabled: false,
 };
 
 export class RomajiSettingTab extends PluginSettingTab {
@@ -45,77 +47,6 @@ export class RomajiSettingTab extends PluginSettingTab {
 				}
 			});
 
-		new Setting(containerEl)
-			.setName('Contract long vowels')
-			.setDesc(
-				'Contract long vowels into a single and mark the vowel with either a macron or circumflex.',
-			)
-			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.contractLongVowels).onChange(async (value) => {
-					this.plugin.settings.contractLongVowels = value;
-					await this.plugin.saveSettings();
-				}),
-			);
-
-		new Setting(containerEl)
-			.setName('Long vowel mark')
-			.setDesc('Which mark to use when long vowels are marked: macron (¯) or circumflex (ˆ).')
-			.addDropdown((dropdown) => {
-				dropdown.addOption('macron', 'Macron (¯)');
-				dropdown.addOption('circumflex', 'Circumflex (ˆ)');
-				dropdown.setValue(this.plugin.settings.longVowelMark).onChange(async (value) => {
-					this.plugin.settings.longVowelMark = value as LongVowelMark;
-					await this.plugin.saveSettings();
-				});
-			});
-
-		new Setting(containerEl)
-			.setName('Capitalize each word')
-			.setDesc(
-				'Capitalize the first letter of each space-separated word. Handy for names and titles.',
-			)
-			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.capitalize).onChange(async (value) => {
-					this.plugin.settings.capitalize = value;
-					await this.plugin.saveSettings();
-				}),
-			);
-
-		new Setting(containerEl)
-			.setName('Apostrophe to use')
-			.setDesc(
-				'Choose which apostrophe form to use. The apostrophe in the output will always be normalized into the selected one.',
-			)
-			.addDropdown((dropdown) => {
-				dropdown.addOption('’', 'Punctuation apostrophe (’)');
-				dropdown.addOption("'", "Typewriter apostrophe (')");
-				dropdown.addOption('-', 'Hyphen (-)');
-				dropdown.setValue(this.plugin.settings.apostrophe).onChange(async (value) => {
-					this.plugin.settings.apostrophe = value as Apostrophe;
-					await this.plugin.saveSettings();
-				});
-			});
-
-		new Setting(containerEl)
-			.setName('Use t for っ before ch')
-			.setDesc('Write t instead of c for っ before ch')
-			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.tBeforeCh).onChange(async (value) => {
-					this.plugin.settings.tBeforeCh = value;
-					await this.plugin.saveSettings();
-				}),
-			);
-
-		new Setting(containerEl)
-			.setName('Use m for ん before b, p, and m')
-			.setDesc('Write m instead of n for ん before b, p, and m')
-			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.mBeforeLabial).onChange(async (value) => {
-					this.plugin.settings.mBeforeLabial = value;
-					await this.plugin.saveSettings();
-				}),
-			);
-
 		const count = Object.keys(this.plugin.settings.extendedTable).length;
 		new Setting(containerEl)
 			.setName('Extended table')
@@ -134,6 +65,108 @@ export class RomajiSettingTab extends PluginSettingTab {
 						() => this.display(),
 					).open();
 				}),
+			);
+
+		new Setting(containerEl)
+			.setName('Enable customization options')
+			.setDesc('Turn on to configure the options below.')
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.customizationEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.customizationEnabled = value;
+						await this.plugin.saveSettings();
+						this.display();
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Contract long vowels')
+			.setDesc(
+				'Contract long vowels into a single and mark the vowel with either a macron or circumflex.',
+			)
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.contractLongVowels)
+					.setDisabled(!this.plugin.settings.customizationEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.contractLongVowels = value;
+						await this.plugin.saveSettings();
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Long vowel mark')
+			.setDesc('Which mark to use when long vowels are marked: macron (¯) or circumflex (ˆ).')
+			.addDropdown((dropdown) => {
+				dropdown.addOption('macron', 'Macron (¯)');
+				dropdown.addOption('circumflex', 'Circumflex (ˆ)');
+				dropdown
+					.setValue(this.plugin.settings.longVowelMark)
+					.setDisabled(!this.plugin.settings.customizationEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.longVowelMark = value as LongVowelMark;
+						await this.plugin.saveSettings();
+					});
+			});
+
+		new Setting(containerEl)
+			.setName('Capitalize each word')
+			.setDesc(
+				'Capitalize the first letter of each space-separated word. Handy for names and titles.',
+			)
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.capitalize)
+					.setDisabled(!this.plugin.settings.customizationEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.capitalize = value;
+						await this.plugin.saveSettings();
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Apostrophe to use')
+			.setDesc(
+				'Choose which apostrophe form to use. The apostrophe in the output will always be normalized into the selected one.',
+			)
+			.addDropdown((dropdown) => {
+				dropdown.addOption('’', 'Punctuation apostrophe (’)');
+				dropdown.addOption("'", "Typewriter apostrophe (')");
+				dropdown.addOption('-', 'Hyphen (-)');
+				dropdown
+					.setValue(this.plugin.settings.apostrophe)
+					.setDisabled(!this.plugin.settings.customizationEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.apostrophe = value as Apostrophe;
+						await this.plugin.saveSettings();
+					});
+			});
+
+		new Setting(containerEl)
+			.setName('Use t for っ before ch')
+			.setDesc('Write t instead of c for っ before ch')
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.tBeforeCh)
+					.setDisabled(!this.plugin.settings.customizationEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.tBeforeCh = value;
+						await this.plugin.saveSettings();
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Use m for ん before b, p, and m')
+			.setDesc('Write m instead of n for ん before b, p, and m')
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.mBeforeLabial)
+					.setDisabled(!this.plugin.settings.customizationEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.mBeforeLabial = value;
+						await this.plugin.saveSettings();
+					}),
 			);
 	}
 }
