@@ -82,13 +82,8 @@ function isVowel(c: string): boolean {
 }
 
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
-	const contractLongVowels =
-		options.contractLongVowels ?? DEFAULT_CONVERT_SETTINGS.contractLongVowels;
-	const longVowelMark = options.longVowelMark ?? DEFAULT_CONVERT_SETTINGS.longVowelMark;
-	const makeCapitalized = options.capitalize ?? DEFAULT_CONVERT_SETTINGS.capitalize;
-	const apostrophe = options.apostrophe ?? DEFAULT_CONVERT_SETTINGS.apostrophe;
-	const tBeforeCh = options.tBeforeCh ?? DEFAULT_CONVERT_SETTINGS.tBeforeCh;
-	const mBeforeLabial = options.mBeforeLabial ?? DEFAULT_CONVERT_SETTINGS.mBeforeLabial;
+	const o = { ...DEFAULT_CONVERT_SETTINGS, ...options };
+	const markedVowels = options.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
 
 	const kana = normalizeSpaces(katakanaToHiragana(input));
 	const out: string[] = [];
@@ -102,7 +97,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 			const next = lookup(i + 1, table, kana);
 			const firstRomaji = next?.romaji[0];
 			if (firstRomaji && !isVowel(firstRomaji)) {
-				out.push(tBeforeCh && firstRomaji === 'c' ? 't' : firstRomaji);
+				out.push(o.tBeforeCh && firstRomaji === 'c' ? 't' : firstRomaji);
 				lastKana = -1;
 				i += 1;
 				continue;
@@ -114,8 +109,8 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		const prevVowel = prevRomaji?.slice(-1) ?? '';
 
 		if (ch === 'ー' && prevRomaji && isVowel(prevVowel)) {
-			out[lastKana] = contractLongVowels
-				? prevRomaji.slice(0, -1) + longVowelMark[prevVowel]
+			out[lastKana] = o.contractLongVowels
+				? prevRomaji.slice(0, -1) + markedVowels[prevVowel]
 				: prevRomaji + prevVowel;
 			lastKana = -1;
 			i += 1;
@@ -123,12 +118,12 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		}
 
 		if (
-			contractLongVowels &&
+			o.contractLongVowels &&
 			prevRomaji &&
 			isVowel(prevVowel) &&
 			(LONG_VOWEL_KANA[prevVowel] ?? '').includes(ch)
 		) {
-			out[lastKana] = prevRomaji.slice(0, -1) + longVowelMark[prevVowel];
+			out[lastKana] = prevRomaji.slice(0, -1) + markedVowels[prevVowel];
 			lastKana = -1;
 			i += 1;
 			continue;
@@ -137,8 +132,8 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		if (ch === 'ん') {
 			const next = lookup(i + 1, table, kana);
 			out.push(
-				(mBeforeLabial && next && /^[bpm]/.test(next.romaji) ? 'm' : 'n') +
-					(next && /^[aiueoy]/.test(next.romaji) ? apostrophe : ''),
+				(o.mBeforeLabial && next && /^[bpm]/.test(next.romaji) ? 'm' : 'n') +
+					(next && /^[aiueoy]/.test(next.romaji) ? o.apostrophe : ''),
 			);
 			lastKana = out.length - 1;
 			i += 1;
@@ -158,7 +153,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 	}
 
 	const res = out.join('');
-	if (makeCapitalized) {
+	if (o.capitalize) {
 		return capitalize(res);
 	}
 	return res;
