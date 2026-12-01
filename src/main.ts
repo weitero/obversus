@@ -1,7 +1,7 @@
 import { Editor, Notice, Plugin } from 'obsidian';
 import { capitalize, containsKana, convert } from './converter';
 import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab } from './settings';
-import { getTable, TableId, getAllTableIds } from './tables';
+import { getAllTableIds, getTable, TableId } from './tables';
 
 export default class KanaRomajiPlugin extends Plugin {
 	settings: KanaRomajiSettings = { ...DEFAULT_SETTINGS };
