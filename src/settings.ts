@@ -1,14 +1,10 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
-import {
-	Apostrophe,
-	ConvertSettings,
-	DEFAULT_CONVERT_SETTINGS,
-	LongVowelMark,
-	RomajiTable,
-} from './converter';
+import type { Apostrophe, LongVowelMark, RomajiTable } from './converter';
+import { ConvertSettings, DEFAULT_CONVERT_SETTINGS } from './converter';
 import { ExtendedTableModal } from './extended-table-modal';
 import type KanaRomajiPlugin from './main';
-import { TableId, getAllTableIds, getTable } from './tables';
+import type { TableId } from './tables';
+import { getAllTableIds, getTable } from './tables';
 
 export interface KanaRomajiSettings extends ConvertSettings {
 	tableId: TableId;
