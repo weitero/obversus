@@ -92,6 +92,19 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 	while (i < kana.length) {
 		const ch = kana[i]!;
 
+		//撥音
+		if (ch === 'ん') {
+			const next = lookup(i + 1, table, kana);
+			out.push(
+				(o.mBeforeLabial && next && /^[bpm]/.test(next.romaji) ? 'm' : 'n') +
+					(next && /^[aiueoy]/.test(next.romaji) ? o.apostrophe : ''),
+			);
+			lastKana = out.length - 1;
+			i += 1;
+			continue;
+		}
+
+		//促音
 		if (ch === 'っ') {
 			const next = lookup(i + 1, table, kana);
 			const firstRomaji = next?.romaji[0];
@@ -107,6 +120,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		const prevRomaji = justConverted ? out[lastKana] : undefined;
 		const prevVowel = prevRomaji?.slice(-1) ?? '';
 
+		//長音符
 		if (ch === 'ー' && prevRomaji && isVowel(prevVowel)) {
 			out[lastKana] = o.contractLongVowels
 				? prevRomaji.slice(0, -1) + markedVowels[prevVowel]
@@ -116,6 +130,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 			continue;
 		}
 
+		//長音
 		if (
 			o.contractLongVowels &&
 			prevRomaji &&
@@ -124,17 +139,6 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		) {
 			out[lastKana] = prevRomaji.slice(0, -1) + markedVowels[prevVowel];
 			lastKana = -1;
-			i += 1;
-			continue;
-		}
-
-		if (ch === 'ん') {
-			const next = lookup(i + 1, table, kana);
-			out.push(
-				(o.mBeforeLabial && next && /^[bpm]/.test(next.romaji) ? 'm' : 'n') +
-					(next && /^[aiueoy]/.test(next.romaji) ? o.apostrophe : ''),
-			);
-			lastKana = out.length - 1;
 			i += 1;
 			continue;
 		}
