@@ -1,6 +1,6 @@
 export type RomajiTable = Record<string, string>;
-export type LongVowelMark = 'macron' | 'circumflex';
-export type Apostrophe = '’' | "'" | '-';
+type LongVowelMark = 'macron' | 'circumflex';
+type Apostrophe = '’' | "'" | '-';
 
 export interface ConvertSettings {
 	contractLongVowels: boolean;
