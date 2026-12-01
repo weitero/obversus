@@ -18,17 +18,10 @@ export default class KanaRomajiPlugin extends Plugin {
 		this.registerEvent(
 			this.app.workspace.on('editor-menu', (menu, editor) => {
 				if (!containsKana(editor.getSelection())) return;
-				menu.addItem((item) =>
-					item
-						.setTitle('To romaji')
-						.setIcon('languages')
-						.setSection('obversus')
-						.onClick(() => this.convertInEditor(editor)),
-				);
 				for (const id of TABLE_IDS) {
 					menu.addItem((item) =>
 						item
-							.setTitle(`To romaji (${TABLES[id].shortLabel})`)
+							.setTitle(`To romaji (${TABLES[id].label})`)
 							.setIcon('languages')
 							.setSection('obversus')
 							.onClick(() => this.convertInEditor(editor, id)),
