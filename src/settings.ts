@@ -27,6 +27,11 @@ export class RomajiSettingTab extends PluginSettingTab {
 		this.plugin = plugin;
 	}
 
+	override async setControlValue(key: string, value: unknown): Promise<void> {
+		await super.setControlValue(key, value);
+		if (key === 'customizationEnabled') this.update();
+	}
+
 	getSettingDefinitions(): SettingDefinitionItem[] {
 		const count = Object.keys(this.plugin.settings.extendedTable).length;
 		return [
@@ -66,6 +71,27 @@ export class RomajiSettingTab extends PluginSettingTab {
 				control: {
 					type: 'toggle',
 					key: 'customizationEnabled',
+				},
+			},
+			{
+				name: 'Table defaults',
+				desc: 'Load the default customization values for the selected conversion table.',
+				render: (setting) => {
+					setting.addButton((button) =>
+						button
+							.setButtonText('Load defaults')
+							.setDisabled(!this.plugin.settings.customizationEnabled)
+							.onClick(async () => {
+								if (!this.plugin.settings.customizationEnabled) return;
+
+								Object.assign(
+									this.plugin.settings,
+									getTable(this.plugin.settings.tableId).options,
+								);
+								await this.plugin.saveSettings();
+								this.update();
+							}),
+					);
 				},
 			},
 			{
