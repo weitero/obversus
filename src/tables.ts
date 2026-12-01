@@ -1,7 +1,5 @@
 import type { ConvertOptions, RomajiTable } from './converter';
-import { katakanaToHiragana } from './converter';
-
-export type TableId = 'reiwa' | 'showa1' | 'showa2' | 'nihon' | 'hepburn';
+import { DEFAULT_CONVERT_SETTINGS, katakanaToHiragana } from './converter';
 
 //直音
 const CHOKUON: RomajiTable = {
@@ -243,68 +241,41 @@ const TABLES: Record<
 		label: 'Kunrei-shiki (2025)',
 		shortLabel: '訓令式令和7年',
 		table: REIWA,
-		options: {
-			contractLongVowels: true,
-			longVowelMark: 'macron',
-			capitalize: false,
-			apostrophe: '’',
-			tBeforeCh: false,
-			mBeforeLabial: false,
-		},
+		options: { ...DEFAULT_CONVERT_SETTINGS, longVowelMark: 'macron' },
 	},
 	showa1: {
 		label: 'Kunrei-shiki (1954) Table 1',
 		shortLabel: '訓令式昭和29年第1表',
 		table: SHOWA1,
-		options: {
-			contractLongVowels: true,
-			longVowelMark: 'circumflex',
-			capitalize: false,
-			apostrophe: '’',
-			tBeforeCh: false,
-			mBeforeLabial: false,
-		},
+		options: { ...DEFAULT_CONVERT_SETTINGS },
 	},
 	showa2: {
 		label: 'Kunrei-shiki (1954) Table 2',
 		shortLabel: '訓令式昭和29年第2表',
 		table: SHOWA2,
-		options: {
-			contractLongVowels: true,
-			longVowelMark: 'circumflex',
-			capitalize: false,
-			apostrophe: '’',
-			tBeforeCh: false,
-			mBeforeLabial: false,
-		},
+		options: { ...DEFAULT_CONVERT_SETTINGS },
 	},
 	nihon: {
 		label: 'Nihon-shiki',
 		shortLabel: '日本式',
 		table: NIHON,
-		options: {
-			contractLongVowels: true,
-			longVowelMark: 'circumflex',
-			capitalize: false,
-			apostrophe: '’',
-			tBeforeCh: false,
-			mBeforeLabial: false,
-		},
+		options: { ...DEFAULT_CONVERT_SETTINGS },
 	},
 	hepburn: {
 		label: 'Hepburn-style',
 		shortLabel: 'ヘボン式',
 		table: HEPBURN,
 		options: {
-			contractLongVowels: true,
+			...DEFAULT_CONVERT_SETTINGS,
 			longVowelMark: 'macron',
-			capitalize: false,
 			apostrophe: '-',
 			tBeforeCh: true,
 			mBeforeLabial: true,
 		},
 	},
 };
+
+export type TableId = 'reiwa' | 'showa1' | 'showa2' | 'nihon' | 'hepburn';
 
 export function getTable(id: TableId) {
 	return TABLES[id];
@@ -313,6 +284,8 @@ export function getTable(id: TableId) {
 export function getAllTableIds() {
 	return Object.keys(TABLES) as TableId[];
 }
+
+//ExtendedTableOperations
 
 export function addEntry(
 	table: RomajiTable,
