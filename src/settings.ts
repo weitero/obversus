@@ -1,4 +1,4 @@
-import { App, PluginSettingTab, Setting } from 'obsidian';
+import { App, PluginSettingTab, Setting, SettingDefinitionItem } from 'obsidian';
 import type { Apostrophe, LongVowelMark, RomajiTable } from './converter';
 import { ConvertSettings, DEFAULT_CONVERT_SETTINGS } from './converter';
 import { ExtendedTableModal } from './extended-table-modal';
@@ -27,146 +27,107 @@ export class RomajiSettingTab extends PluginSettingTab {
 		this.plugin = plugin;
 	}
 
-	display(): void {
-		const { containerEl } = this;
-
-		containerEl.empty();
-
-		new Setting(containerEl)
-			.setName('Default conversion table')
-			.setDesc(
-				'Used by "to romaji" and "convert selection to romaji". The other entries always use their own table.',
-			)
-			.addDropdown((dropdown) => {
-				for (const id of getAllTableIds()) {
-					dropdown.addOption(id, getTable(id).label);
-					dropdown.setValue(this.plugin.settings.tableId).onChange(async (value) => {
-						this.plugin.settings.tableId = value as TableId;
-						await this.plugin.saveSettings();
-					});
-				}
-			});
-
+	getSettingDefinitions(): SettingDefinitionItem[] {
 		const count = Object.keys(this.plugin.settings.extendedTable).length;
-		new Setting(containerEl)
-			.setName('Extended table')
-			.setDesc(
-				`Your own kana-to-romaji spellings. They override all other tables. Currently ${count} ${count === 1 ? 'entry' : 'entries'}.`,
-			)
-			.addButton((button) =>
-				button.setButtonText('Edit entries').onClick(() => {
-					new ExtendedTableModal(
-						this.app,
-						this.plugin.settings.extendedTable,
-						async (table) => {
-							this.plugin.settings.extendedTable = table;
-							await this.plugin.saveSettings();
-						},
-						() => this.display(),
-					).open();
-				}),
-			);
-
-		new Setting(containerEl)
-			.setName('Enable customization options')
-			.setDesc('Turn on to configure the options below.')
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.customizationEnabled)
-					.onChange(async (value) => {
-						this.plugin.settings.customizationEnabled = value;
-						await this.plugin.saveSettings();
-						this.display();
-					}),
-			);
-
-		new Setting(containerEl)
-			.setName('Contract long vowels')
-			.setDesc(
-				'Contract long vowels into a single and mark the vowel with either a macron or circumflex.',
-			)
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.contractLongVowels)
-					.setDisabled(!this.plugin.settings.customizationEnabled)
-					.onChange(async (value) => {
-						this.plugin.settings.contractLongVowels = value;
-						await this.plugin.saveSettings();
-					}),
-			);
-
-		new Setting(containerEl)
-			.setName('Long vowel mark')
-			.setDesc('Which mark to use when long vowels are marked: macron (¯) or circumflex (ˆ).')
-			.addDropdown((dropdown) => {
-				dropdown.addOption('macron', 'Macron (¯)');
-				dropdown.addOption('circumflex', 'Circumflex (ˆ)');
-				dropdown
-					.setValue(this.plugin.settings.longVowelMark)
-					.setDisabled(!this.plugin.settings.customizationEnabled)
-					.onChange(async (value) => {
-						this.plugin.settings.longVowelMark = value as LongVowelMark;
-						await this.plugin.saveSettings();
-					});
-			});
-
-		new Setting(containerEl)
-			.setName('Capitalize each word')
-			.setDesc(
-				'Capitalize the first letter of each space-separated word. Handy for names and titles.',
-			)
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.capitalize)
-					.setDisabled(!this.plugin.settings.customizationEnabled)
-					.onChange(async (value) => {
-						this.plugin.settings.capitalize = value;
-						await this.plugin.saveSettings();
-					}),
-			);
-
-		new Setting(containerEl)
-			.setName('Apostrophe to use')
-			.setDesc(
-				'Choose which apostrophe form to use. The apostrophe in the output will always be normalized into the selected one.',
-			)
-			.addDropdown((dropdown) => {
-				dropdown.addOption('’', 'Punctuation apostrophe (’)');
-				dropdown.addOption("'", "Typewriter apostrophe (')");
-				dropdown.addOption('-', 'Hyphen (-)');
-				dropdown
-					.setValue(this.plugin.settings.apostrophe)
-					.setDisabled(!this.plugin.settings.customizationEnabled)
-					.onChange(async (value) => {
-						this.plugin.settings.apostrophe = value as Apostrophe;
-						await this.plugin.saveSettings();
-					});
-			});
-
-		new Setting(containerEl)
-			.setName('Use t for っ before ch')
-			.setDesc('Write t instead of c for っ before ch')
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.tBeforeCh)
-					.setDisabled(!this.plugin.settings.customizationEnabled)
-					.onChange(async (value) => {
-						this.plugin.settings.tBeforeCh = value;
-						await this.plugin.saveSettings();
-					}),
-			);
-
-		new Setting(containerEl)
-			.setName('Use m for ん before b, p, and m')
-			.setDesc('Write m instead of n for ん before b, p, and m')
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.mBeforeLabial)
-					.setDisabled(!this.plugin.settings.customizationEnabled)
-					.onChange(async (value) => {
-						this.plugin.settings.mBeforeLabial = value;
-						await this.plugin.saveSettings();
-					}),
-			);
+		return [
+			{
+				name: 'Default conversion table',
+				desc: 'Used by "to romaji" and "convert selection to romaji". The other entries always use their own table.',
+				control: {
+					type: 'dropdown',
+					key: 'tableId',
+					options: Object.fromEntries(
+						getAllTableIds().map((id) => [id, getTable(id).label]),
+					),
+				},
+			},
+			{
+				name: 'Extended table',
+				desc: `Your own kana-to-romaji spellings. They override all other tables. Currently ${count} ${count === 1 ? 'entry' : 'entries'}.`,
+				render: (setting) => {
+					setting.addButton((button) =>
+						button.setButtonText('Edit entries').onClick(() => {
+							new ExtendedTableModal(
+								this.app,
+								this.plugin.settings.extendedTable,
+								async (table) => {
+									this.plugin.settings.extendedTable = table;
+									await this.plugin.saveSettings();
+								},
+								() => this.update(),
+							).open();
+						}),
+					);
+				},
+			},
+			{
+				name: 'Enable customization options',
+				desc: 'Turn on to configure the options below.',
+				control: {
+					type: 'toggle',
+					key: 'customizationEnabled',
+				},
+			},
+			{
+				name: 'Contract long vowels',
+				desc: 'Contract long vowels into a single and mark the vowel with either a macron or circumflex.',
+				control: {
+					type: 'toggle',
+					key: 'contractLongVowels',
+					disabled: () => !this.plugin.settings.customizationEnabled,
+				},
+			},
+			{
+				name: 'Long vowel mark',
+				desc: 'Which mark to use when long vowels are marked: macron (¯) or circumflex (ˆ).',
+				control: {
+					type: 'dropdown',
+					key: 'longVowelMark',
+					options: { macron: 'Macron (¯)', circumflex: 'Circumflex (ˆ)' },
+					disabled: () => !this.plugin.settings.customizationEnabled,
+				},
+			},
+			{
+				name: 'Capitalize each word',
+				desc: 'Capitalize the first letter of each space-separated word. Handy for names and titles.',
+				control: {
+					type: 'toggle',
+					key: 'capitalize',
+					disabled: () => !this.plugin.settings.customizationEnabled,
+				},
+			},
+			{
+				name: 'Apostrophe to use',
+				desc: 'Choose which apostrophe form to use. The apostrophe in the output will always be normalized into the selected one.',
+				control: {
+					type: 'dropdown',
+					key: 'apostrophe',
+					options: {
+						'’': 'Punctuation apostrophe (’)',
+						"'": "Typewriter apostrophe (')",
+						'-': 'Hyphen (-)',
+					},
+					disabled: () => !this.plugin.settings.customizationEnabled,
+				},
+			},
+			{
+				name: 'Use t for っ before ch',
+				desc: 'Write t instead of c for っ before ch',
+				control: {
+					type: 'toggle',
+					key: 'tBeforeCh',
+					disabled: () => !this.plugin.settings.customizationEnabled,
+				},
+			},
+			{
+				name: 'Use m for ん before b, p, and m',
+				desc: 'Write m instead of n for ん before b, p, and m',
+				control: {
+					type: 'toggle',
+					key: 'mBeforeLabial',
+					disabled: () => !this.plugin.settings.customizationEnabled,
+				},
+			},
+		];
 	}
 }
