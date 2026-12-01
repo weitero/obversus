@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { capitalize, containsKana, convert, isAllKatakana, katakanaToHiragana } from './converter';
 import { getTable } from './tables';
 
-const reiwa7 = getTable('reiwa').table;
-const showa29table1 = getTable('showa1').table;
-const showa29table2 = getTable('showa2').table;
+const reiwa = getTable('reiwa').table;
+const showa1 = getTable('showa1').table;
+const showa2 = getTable('showa2').table;
+const nihon = getTable('nihon').table;
+const hepburn = getTable('hepburn').table;
 
 describe('containsKana', () => {
 	it.each([
@@ -74,7 +76,7 @@ describe('examples from the 2025 notice', () => {
 		['たなかさん', 'tanakasan'],
 		['しちごさん', 'shichigosan'],
 	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7)).toBe(expected);
+		expect(convert(input, reiwa)).toBe(expected);
 	});
 
 	it.each([
@@ -84,7 +86,7 @@ describe('examples from the 2025 notice', () => {
 		['やっきょく', 'yakkyoku'],
 		['まっちゃ', 'matcha'],
 	])('っ as t before ch: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7, { tBeforeCh: true })).toBe(expected);
+		expect(convert(input, reiwa, { tBeforeCh: true })).toBe(expected);
 	});
 
 	it.each([
@@ -98,7 +100,7 @@ describe('examples from the 2025 notice', () => {
 		['たなかさん', 'tanakasan'],
 		['しちごさん', 'shichigosan'],
 	])('ん as m before b, p, m: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7, { mBeforeLabial: true })).toBe(expected);
+		expect(convert(input, reiwa, { mBeforeLabial: true })).toBe(expected);
 	});
 
 	it.each([
@@ -128,7 +130,7 @@ describe('examples from the 2025 notice', () => {
 		['おお’おじ', 'ō’oji'],
 		['こ’うた', 'ko’uta'],
 	])('long vowels with a macron: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7, { longVowelMark: 'macron' })).toBe(expected);
+		expect(convert(input, reiwa, { longVowelMark: 'macron' })).toBe(expected);
 	});
 
 	it.each([
@@ -156,7 +158,7 @@ describe('examples from the 2025 notice', () => {
 		['とーきょー', 'tôkyô'],
 		['おーたわら', 'ôtawara'],
 	])('long vowels with a circumflex: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7, { longVowelMark: 'circumflex' })).toBe(expected);
+		expect(convert(input, reiwa, { longVowelMark: 'circumflex' })).toBe(expected);
 	});
 
 	it.each([
@@ -186,7 +188,7 @@ describe('examples from the 2025 notice', () => {
 		['おお’おじ', 'oo’oji'],
 		['こ’うた', 'ko’uta'],
 	])('long vowels without a macron: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7, { contractLongVowels: false })).toBe(expected);
+		expect(convert(input, reiwa, { contractLongVowels: false })).toBe(expected);
 	});
 
 	it.each([
@@ -195,7 +197,7 @@ describe('examples from the 2025 notice', () => {
 		['えんゆうかい', 'en’yūkai'],
 		['とんや', 'ton’ya'],
 	])('apostrophe after ん: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7)).toBe(expected);
+		expect(convert(input, reiwa)).toBe(expected);
 	});
 
 	it.each([
@@ -204,7 +206,7 @@ describe('examples from the 2025 notice', () => {
 		['えんゆうかい', "en'yūkai"],
 		['とんや', "ton'ya"],
 	])('can use a plain apostrophe: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7, { apostrophe: "'" })).toBe(expected);
+		expect(convert(input, reiwa, { apostrophe: "'" })).toBe(expected);
 	});
 });
 
@@ -212,14 +214,14 @@ describe('katakana', () => {
 	it.each([['ラーメン', 'rāmen']])(
 		'long vowels with a macron: %s -> %s',
 		(input: string, expected: string) => {
-			expect(convert(input, reiwa7)).toBe(expected);
+			expect(convert(input, reiwa)).toBe(expected);
 		},
 	);
 
 	it.each([['ラーメン', 'raamen']])(
 		'long vowels without a macron: %s -> %s',
 		(input: string, expected: string) => {
-			expect(convert(input, reiwa7, { contractLongVowels: false })).toBe(expected);
+			expect(convert(input, reiwa, { contractLongVowels: false })).toBe(expected);
 		},
 	);
 });
@@ -237,7 +239,7 @@ describe('particles preceded by spaces', () => {
 		[' ハ', ' wa'],
 		['　ヘ', ' e'],
 	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7)).toBe(expected);
+		expect(convert(input, reiwa)).toBe(expected);
 	});
 
 	it.each([
@@ -245,7 +247,7 @@ describe('particles preceded by spaces', () => {
 		['へ', 'he'],
 		['ヲ ', 'o '],
 	])('does not convert an unspaced particle: %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa7)).toBe(expected);
+		expect(convert(input, reiwa)).toBe(expected);
 	});
 });
 
@@ -268,7 +270,7 @@ describe('1954 Table 1', () => {
 		['ぢゅ', 'zyu'],
 		['ぢょ', 'zyo'],
 	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa29table1)).toBe(expected);
+		expect(convert(input, showa1)).toBe(expected);
 	});
 });
 
@@ -283,6 +285,6 @@ describe('1954 Table 2', () => {
 		['くゎいだん', 'kwaidan'],
 		['ぐゎいこく', 'gwaikoku'],
 	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa29table2)).toBe(expected);
+		expect(convert(input, showa2)).toBe(expected);
 	});
 });
