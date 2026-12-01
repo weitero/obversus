@@ -64,7 +64,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 	const tBeforeCh = options.tBeforeCh ?? false;
 	const mBeforeLabial = options.mBeforeLabial ?? false;
 
-	const text = katakanaToHiragana(input);
+	const text = normalizeSpaces(katakanaToHiragana(input));
 	const out: string[] = [];
 	let lastKana = -1;
 
