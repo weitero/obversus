@@ -20,8 +20,6 @@ export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 	mBeforeLabial: false,
 };
 
-export type ConvertOptions = Partial<ConvertSettings>;
-
 const LONG_VOWEL_KANA: Record<string, string> = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
 const MACRON: Record<string, string> = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
 const CIRCUMFLEX: Record<string, string> = { a: 'â', i: 'î', u: 'û', e: 'ê', o: 'ô' };
@@ -43,7 +41,7 @@ function normalizeSpaces(s: string): string {
 	return s.replace(/[ \u3000]+/gu, ' ');
 }
 
-export function capitalize(s: string) {
+function capitalize(s: string) {
 	return s.replace(
 		/(^|\s)(\S)/gu,
 		(match: string, boundary: string, c: string, offset: number, text: string) => {
@@ -81,6 +79,7 @@ function isVowel(c: string): boolean {
 	return c.length == 1 && 'aiueo'.includes(c);
 }
 
+export type ConvertOptions = Partial<ConvertSettings>;
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
 	const o = { ...DEFAULT_CONVERT_SETTINGS, ...options };
 	const markedVowels = options.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
