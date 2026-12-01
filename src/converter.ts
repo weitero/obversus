@@ -59,7 +59,7 @@ export function capitalize(s: string) {
 
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
 	const contractLongVowels = options.contractLongVowels ?? true;
-	const marks = options.longVowelMark === 'circumflex' ? CIRCUMFLEX : MACRON;
+	const longVowelMark = options.longVowelMark === 'circumflex' ? CIRCUMFLEX : MACRON;
 	const makeCapitalized = options.capitalize ?? true;
 	const apostrophe = options.apostrophe ?? '’';
 	const tBeforeCh = options.tBeforeCh ?? false;
@@ -100,7 +100,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 
 		if (ch === 'ー' && prevRomaji && isVowel(prevVowel)) {
 			out[lastKana] = contractLongVowels
-				? prevRomaji.slice(0, -1) + marks[prevVowel]
+				? prevRomaji.slice(0, -1) + longVowelMark[prevVowel]
 				: prevRomaji + prevVowel;
 			lastKana = -1;
 			i += 1;
@@ -113,7 +113,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 			isVowel(prevVowel) &&
 			(LONG_VOWEL_KANA[prevVowel] ?? '').includes(ch)
 		) {
-			out[lastKana] = prevRomaji.slice(0, -1) + marks[prevVowel];
+			out[lastKana] = prevRomaji.slice(0, -1) + longVowelMark[prevVowel];
 			lastKana = -1;
 			i += 1;
 			continue;
