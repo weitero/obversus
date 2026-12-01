@@ -37,7 +37,7 @@ export class RomajiSettingTab extends PluginSettingTab {
 		return [
 			{
 				name: 'Default conversion table',
-				desc: 'Used by "to romaji" and "convert selection to romaji". The other entries always use their own table.',
+				desc: 'Used by the "Convert selection to romaji" command; editor-menu entries use their named table.',
 				control: {
 					type: 'dropdown',
 					key: 'tableId',
@@ -47,11 +47,11 @@ export class RomajiSettingTab extends PluginSettingTab {
 				},
 			},
 			{
-				name: 'Extended table',
-				desc: `Your own kana-to-romaji spellings. They override all other tables. Currently ${count} ${count === 1 ? 'entry' : 'entries'}.`,
+				name: 'Custom kana mappings',
+				desc: `Custom kana-to-romaji mappings override matching entries in every table. Currently ${count} ${count === 1 ? 'entry' : 'entries'}.`,
 				render: (setting) => {
 					setting.addButton((button) =>
-						button.setButtonText('Edit entries').onClick(() => {
+						button.setButtonText('Edit mappings').onClick(() => {
 							new ExtendedTableModal(
 								this.app,
 								this.plugin.settings.extendedTable,
@@ -66,16 +66,16 @@ export class RomajiSettingTab extends PluginSettingTab {
 				},
 			},
 			{
-				name: 'Enable customization options',
-				desc: 'Turn on to configure the options below.',
+				name: 'Customize conversion options',
+				desc: "Use the values below instead of the selected table's defaults.",
 				control: {
 					type: 'toggle',
 					key: 'customizationEnabled',
 				},
 			},
 			{
-				name: 'Table defaults',
-				desc: 'Load the default customization values for the selected conversion table.',
+				name: 'Customization defaults',
+				desc: 'Load the selected table’s defaults into the six options below.',
 				render: (setting) => {
 					setting.addButton((button) =>
 						button
@@ -96,7 +96,7 @@ export class RomajiSettingTab extends PluginSettingTab {
 			},
 			{
 				name: 'Contract long vowels',
-				desc: 'Contract long vowels into a single and mark the vowel with either a macron or circumflex.',
+				desc: 'Write long vowels as one macron- or circumflex-marked vowel.',
 				control: {
 					type: 'toggle',
 					key: 'contractLongVowels',
@@ -105,7 +105,7 @@ export class RomajiSettingTab extends PluginSettingTab {
 			},
 			{
 				name: 'Long vowel mark',
-				desc: 'Which mark to use when long vowels are marked: macron (¯) or circumflex (ˆ).',
+				desc: 'Choose a macron (¯) or circumflex (ˆ) for contracted long vowels.',
 				control: {
 					type: 'dropdown',
 					key: 'longVowelMark',
@@ -114,8 +114,8 @@ export class RomajiSettingTab extends PluginSettingTab {
 				},
 			},
 			{
-				name: 'Capitalize each word',
-				desc: 'Capitalize the first letter of each space-separated word. Handy for names and titles.',
+				name: 'Capitalize words',
+				desc: "Uppercase each word's first letter; lowercase 'no' between words stays unchanged.",
 				control: {
 					type: 'toggle',
 					key: 'capitalize',
@@ -123,8 +123,8 @@ export class RomajiSettingTab extends PluginSettingTab {
 				},
 			},
 			{
-				name: 'Apostrophe to use',
-				desc: 'Choose which apostrophe form to use. The apostrophe in the output will always be normalized into the selected one.',
+				name: 'Separator after ん',
+				desc: 'Choose the separator after ん before a vowel or y.',
 				control: {
 					type: 'dropdown',
 					key: 'apostrophe',
@@ -138,7 +138,7 @@ export class RomajiSettingTab extends PluginSettingTab {
 			},
 			{
 				name: 'Use t for っ before ch',
-				desc: 'Write t instead of c for っ before ch',
+				desc: "Write っ as t instead of c when the next kana's romaji starts with c.",
 				control: {
 					type: 'toggle',
 					key: 'tBeforeCh',
@@ -146,8 +146,8 @@ export class RomajiSettingTab extends PluginSettingTab {
 				},
 			},
 			{
-				name: 'Use m for ん before b, p, and m',
-				desc: 'Write m instead of n for ん before b, p, and m',
+				name: 'Use m for ん before b, p, or m',
+				desc: "Write ん as m when the next kana's romaji starts with b, p, or m.",
 				control: {
 					type: 'toggle',
 					key: 'mBeforeLabial',
