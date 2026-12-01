@@ -243,7 +243,7 @@ describe('長音', () => {
 		['ぼうそう', 'bousou'], //房総
 		['おおどうぐ', 'ōdougu'], //大道具
 		['こおりどうふ', 'kōridoufu'], //凍り豆腐
-		['こ’うた', 'ko’uta'], //小唄
+		['こ’うた', 'ko-uta'], //小唄
 	])('%s -> %s', (input: string, expected: string) => {
 		expect(convert(input, hepburn.table, hepburn.options)).toBe(expected);
 	});

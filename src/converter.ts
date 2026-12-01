@@ -15,7 +15,7 @@ export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 	contractLongVowels: true,
 	longVowelMark: 'circumflex',
 	capitalize: false,
-	apostrophe: "'",
+	apostrophe: '’',
 	tBeforeCh: false,
 	mBeforeLabial: false,
 };
@@ -151,7 +151,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		i += 1;
 	}
 
-	const res = out.join('');
+	const res = out.join('').replace(/['’]/gu, o.apostrophe);
 	if (o.capitalize) {
 		return capitalize(res);
 	}
