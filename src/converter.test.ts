@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { capitalize, containsKana, convert, isAllKatakana, katakanaToHiragana } from './converter';
 import { getTable } from './tables';
 
-const reiwa7 = getTable('reiwa7').table;
-const showa29table1 = getTable('showa29-table1').table;
-const showa29table2 = getTable('showa29-table2').table;
+const reiwa7 = getTable('reiwa').table;
+const showa29table1 = getTable('showa1').table;
+const showa29table2 = getTable('showa2').table;
 
 describe('containsKana', () => {
 	it.each([
