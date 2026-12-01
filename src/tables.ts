@@ -310,8 +310,6 @@ export function getTable(id: TableId) {
 	return TABLES[id];
 }
 
-export const EXTENDED_TABLE: RomajiTable = {};
-
 export function addEntry(
 	table: RomajiTable,
 	kana: string,

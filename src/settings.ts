@@ -2,7 +2,7 @@ import { App, PluginSettingTab, Setting } from 'obsidian';
 import { Apostrophe, LongVowelMark, RomajiTable } from './converter';
 import { ExtendedTableModal } from './extended-table-modal';
 import type KanaRomajiPlugin from './main';
-import { DEFAULT_TABLE_ID, EXTENDED_TABLE, TableId, TABLES } from './tables';
+import { DEFAULT_TABLE_ID, TableId, TABLES } from './tables';
 
 export interface KanaRomajiSettings {
 	tableId: TableId;
@@ -23,7 +23,7 @@ export const DEFAULT_SETTINGS: KanaRomajiSettings = {
 	apostrophe: '’',
 	tBeforeCh: false,
 	mBeforeLabial: false,
-	extendedTable: { ...EXTENDED_TABLE },
+	extendedTable: {},
 };
 
 export const TABLE_IDS = Object.keys(TABLES) as TableId[];
