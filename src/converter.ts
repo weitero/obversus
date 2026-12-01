@@ -72,7 +72,7 @@ function isVowel(c: string): boolean {
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
 	const contractLongVowels = options.contractLongVowels ?? true;
 	const longVowelMark = options.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
-	const makeCapitalized = options.capitalize ?? true;
+	const makeCapitalized = options.capitalize ?? false;
 	const apostrophe = options.apostrophe ?? '’';
 	const tBeforeCh = options.tBeforeCh ?? false;
 	const mBeforeLabial = options.mBeforeLabial ?? false;
