@@ -1,7 +1,7 @@
 import { Editor, Notice, Plugin } from 'obsidian';
 import { capitalize, containsKana, convert } from './converter';
 import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab, TABLE_IDS } from './settings';
-import { DEFAULT_TABLE_ID, getTable, TableId, TABLES } from './tables';
+import { getTable, TableId, TABLES } from './tables';
 
 export default class KanaRomajiPlugin extends Plugin {
 	settings: KanaRomajiSettings = { ...DEFAULT_SETTINGS };
@@ -131,11 +131,11 @@ export default class KanaRomajiPlugin extends Plugin {
 			...saved,
 		};
 		if (!(this.settings.tableId in TABLES)) {
-			this.settings.tableId = DEFAULT_TABLE_ID;
+			this.settings.tableId = DEFAULT_SETTINGS.tableId;
 		}
 		const ext = this.settings.extendedTable;
 		if (typeof ext !== 'object' || ext === null) {
-			this.settings.extendedTable = {};
+			this.settings.extendedTable = DEFAULT_SETTINGS.extendedTable;
 		}
 	}
 

@@ -1,7 +1,6 @@
 import { ConvertOptions, RomajiTable, katakanaToHiragana } from './converter';
 
 export type TableId = 'reiwa' | 'showa1' | 'showa2' | 'nihon' | 'hepburn';
-export const DEFAULT_TABLE_ID: TableId = 'nihon';
 
 //直音
 const CHOKUON: RomajiTable = {
