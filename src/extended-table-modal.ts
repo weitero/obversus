@@ -36,12 +36,12 @@ export class ExtendedTableModal extends Modal {
 		const add = async () => {
 			const result = addEntry(this.table, kana.getValue(), romaji.getValue());
 			if (!result.ok) {
-				this.messageEl.setText(result.error);
+				this.messageEl.setText(result.err);
 				return;
 			}
 			this.table = result.table;
 			await this.onSave(this.table);
-			this.messageEl.setText(result.message);
+			this.messageEl.setText(result.mes);
 			kana.setValue('');
 			romaji.setValue('');
 			this.renderList();
