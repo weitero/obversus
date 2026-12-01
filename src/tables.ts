@@ -268,22 +268,26 @@ export function getTable(id: TableID) {
 }
 
 export const EXTENDED_TABLE: RomajiTable = {};
-const KANA_KEY = /^[\u3041-\u3096\u30a1-\u30fa\u30fc]{1,2}$/u;
 
-type EntryResult = { ok: true; table: RomajiTable; message: string } | { ok: false; error: string };
-
-export function addEntry(table: RomajiTable, kana: string, romaji: string): EntryResult {
+export function addEntry(
+	table: RomajiTable,
+	kana: string,
+	romaji: string,
+): { ok: true; mes: string; table: RomajiTable } | { ok: false; err: string } {
 	const k = kana.trim();
 	const r = romaji.trim();
-	if (!KANA_KEY.test(k)) return { ok: false, error: 'Kana must be one or two kana characters.' };
+
+	if (!/^[\u3041-\u3096\u30a1-\u30fa\u30fc]{1,2}$/u.test(k))
+		return { ok: false, err: '`kana` must be one or two kana characters.' };
 	if (r === '' || /\s/.test(r))
-		return { ok: false, error: 'Romaji must be one word with no spaces.' };
+		return { ok: false, err: '`romaji` must be one word with no spaces.' };
+
 	const key = katakanaToHiragana(k);
-	const old = table[key];
+	const value = table[key];
 	return {
 		ok: true,
+		mes: value === undefined ? `Added ${key} -> ${r}` : `Updated ${key}:${value} -> ${r}`,
 		table: { ...table, [key]: r },
-		message: old === undefined ? `Added ${key} -> ${r}` : `Updated ${key}:${old} -> ${r}`,
 	};
 }
 
