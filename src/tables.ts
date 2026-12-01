@@ -1,4 +1,5 @@
-import { ConvertOptions, RomajiTable, katakanaToHiragana } from './converter';
+import type { ConvertOptions, RomajiTable } from './converter';
+import { katakanaToHiragana } from './converter';
 
 export type TableId = 'reiwa' | 'showa1' | 'showa2' | 'nihon' | 'hepburn';
 
