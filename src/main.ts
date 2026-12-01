@@ -1,5 +1,5 @@
 import { Editor, Notice, Plugin } from 'obsidian';
-import { capitalize, containsKana, convert } from './converter';
+import { containsKana, convert } from './converter';
 import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab } from './settings';
 import { getAllTableIds, getTable, TableId } from './tables';
 
@@ -99,9 +99,7 @@ export default class KanaRomajiPlugin extends Plugin {
 			new Notice('Select some kana characters first.');
 			return;
 		}
-		const replaced = el.closest('.inline-title')
-			? capitalize(this.toRomaji(text, tableId))
-			: this.toRomaji(text, tableId);
+		const replaced = this.toRomaji(text, tableId);
 		if (!activeDocument.execCommand('insertText', false, replaced)) {
 			const range = selection.getRangeAt(0);
 			range.deleteContents();
