@@ -82,12 +82,13 @@ function isVowel(c: string): boolean {
 }
 
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
-	const contractLongVowels = options.contractLongVowels ?? true;
-	const longVowelMark = options.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
-	const makeCapitalized = options.capitalize ?? false;
-	const apostrophe = options.apostrophe ?? '’';
-	const tBeforeCh = options.tBeforeCh ?? false;
-	const mBeforeLabial = options.mBeforeLabial ?? false;
+	const contractLongVowels =
+		options.contractLongVowels ?? DEFAULT_CONVERT_SETTINGS.contractLongVowels;
+	const longVowelMark = options.longVowelMark ?? DEFAULT_CONVERT_SETTINGS.longVowelMark;
+	const makeCapitalized = options.capitalize ?? DEFAULT_CONVERT_SETTINGS.capitalize;
+	const apostrophe = options.apostrophe ?? DEFAULT_CONVERT_SETTINGS.apostrophe;
+	const tBeforeCh = options.tBeforeCh ?? DEFAULT_CONVERT_SETTINGS.tBeforeCh;
+	const mBeforeLabial = options.mBeforeLabial ?? DEFAULT_CONVERT_SETTINGS.mBeforeLabial;
 
 	const kana = normalizeSpaces(katakanaToHiragana(input));
 	const out: string[] = [];
