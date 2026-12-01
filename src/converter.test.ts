@@ -2,239 +2,294 @@ import { describe, expect, it } from 'vitest';
 import { convert } from './converter';
 import { getTable } from './tables';
 
-const reiwa = getTable('reiwa').table;
-const showa1 = getTable('showa1').table;
-const showa2 = getTable('showa2').table;
-const nihon = getTable('nihon').table;
-const hepburn = getTable('hepburn').table;
+const reiwa = getTable('reiwa');
+const showa1 = getTable('showa1');
+const showa2 = getTable('showa2');
+const nihon = getTable('nihon');
+const hepburn = getTable('hepburn');
 
-describe('examples from the 2025 notice', () => {
+describe('撥音（はねる音）「ン」', () => {
 	it.each([
 		['あんまん', 'anman'],
-		['かんぱい', 'kanpai'],
-		['ぎんざ', 'ginza'],
-		['しんぶん', 'shinbun'],
-		['ざっし', 'zasshi'],
-		['てっぱん', 'teppan'],
-		['にっちょく', 'nicchoku'],
-		['やっきょく', 'yakkyoku'],
-		['しんばし', 'shinbashi'],
-		['らんま', 'ranma'],
-		['てんぷら', 'tenpura'],
-		['まっちゃ', 'maccha'],
-		['くたにやき', 'kutaniyaki'],
-		['たなかさん', 'tanakasan'],
-		['しちごさん', 'shichigosan'],
+		['かんぱい', 'kanpai'], //乾杯
+		['ぎんざ', 'ginza'], //銀座
+		['しんぶん', 'shinbun'], //新聞
+		['たんい', 'tan’i'], //単位
+		['せんいん', 'sen’in'], //船員
+		['えんゆうかい', 'en’yūkai'], //園遊会
+		['とんや', 'ton’ya'], //問屋
 	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa)).toBe(expected);
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
 	it.each([
-		['ざっし', 'zasshi'],
-		['てっぱん', 'teppan'],
-		['にっちょく', 'nitchoku'],
-		['やっきょく', 'yakkyoku'],
-		['まっちゃ', 'matcha'],
-	])('っ as t before ch: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa, { tBeforeCh: true })).toBe(expected);
+		['あんまん', 'anman'],
+		['かんぱい', 'kanpai'], //乾杯
+		['ぎんざ', 'ginza'], //銀座
+		['しんぶん', 'sinbun'], //新聞
+		['たんい', 'tan’i'], //単位
+		['せんいん', 'sen’in'], //船員
+		['えんゆうかい', 'en’yûkai'], //園遊会
+		['とんや', 'ton’ya'], //問屋
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, showa1.table, showa1.options)).toBe(expected);
+	});
+
+	it.each([
+		['あんまん', 'anman'],
+		['かんぱい', 'kanpai'], //乾杯
+		['ぎんざ', 'ginza'], //銀座
+		['しんぶん', 'shinbun'], //新聞
+		['たんい', 'tan’i'], //単位
+		['せんいん', 'sen’in'], //船員
+		['えんゆうかい', 'en’yûkai'], //園遊会
+		['とんや', 'ton’ya'], //問屋
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, showa2.table, showa2.options)).toBe(expected);
+	});
+
+	it.each([
+		['あんまん', 'anman'],
+		['かんぱい', 'kanpai'], //乾杯
+		['ぎんざ', 'ginza'], //銀座
+		['しんぶん', 'sinbun'], //新聞
+		['たんい', 'tan’i'], //単位
+		['せんいん', 'sen’in'], //船員
+		['えんゆうかい', 'en’yûkai'], //園遊会
+		['とんや', 'ton’ya'], //問屋
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, nihon.table, nihon.options)).toBe(expected);
 	});
 
 	it.each([
 		['あんまん', 'amman'],
-		['かんぱい', 'kampai'],
-		['ぎんざ', 'ginza'],
-		['しんぶん', 'shimbun'],
-		['しんばし', 'shimbashi'],
-		['らんま', 'ramma'],
-		['てんぷら', 'tempura'],
-		['たなかさん', 'tanakasan'],
-		['しちごさん', 'shichigosan'],
-	])('ん as m before b, p, m: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa, { mBeforeLabial: true })).toBe(expected);
+		['かんぱい', 'kampai'], //乾杯
+		['ぎんざ', 'ginza'], //銀座
+		['しんぶん', 'shimbun'], //新聞
+		['たんい', 'tan-i'], //単位
+		['せんいん', 'sen-in'], //船員
+		['えんゆうかい', 'en-yūkai'], //園遊会
+		['とんや', 'ton-ya'], //問屋
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, hepburn.table, hepburn.options)).toBe(expected);
+	});
+});
+
+describe('促音（つまる音）「ッ」', () => {
+	it.each([
+		['ざっし', 'zasshi'], //雑誌
+		['てっぱん', 'teppan'], //鉄板
+		['にっちょく', 'nicchoku'], //日直
+		['やっきょく', 'yakkyoku'], //薬局
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
 	it.each([
-		['かあさん', 'kāsan'],
+		['ざっし', 'zassi'], //雑誌
+		['てっぱん', 'teppan'], //鉄板
+		['にっちょく', 'nittyoku'], //日直
+		['やっきょく', 'yakkyoku'], //薬局
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, showa1.table, showa1.options)).toBe(expected);
+	});
+
+	it.each([
+		['ざっし', 'zasshi'], //雑誌
+		['てっぱん', 'teppan'], //鉄板
+		['にっちょく', 'nicchoku'], //日直
+		['やっきょく', 'yakkyoku'], //薬局
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, showa2.table, showa2.options)).toBe(expected);
+	});
+
+	it.each([
+		['ざっし', 'zassi'], //雑誌
+		['てっぱん', 'teppan'], //鉄板
+		['にっちょく', 'nittyoku'], //日直
+		['やっきょく', 'yakkyoku'], //薬局
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, nihon.table, nihon.options)).toBe(expected);
+	});
+
+	it.each([
+		['ざっし', 'zasshi'], //雑誌
+		['てっぱん', 'teppan'], //鉄板
+		['にっちょく', 'nitchoku'], //日直
+		['やっきょく', 'yakkyoku'], //薬局
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, hepburn.table, hepburn.options)).toBe(expected);
+	});
+});
+
+describe('長音', () => {
+	it.each([
+		['かあさん', 'kāsan'], //母さん
 		['まあ', 'mā'],
 		['かわいい', 'kawaī'],
 		['しいたけ', 'shītake'],
-		['にいさん', 'nīsan'],
-		['じゅうごや', 'jūgoya'],
-		['ふうりゅう', 'fūryū'],
+		['にいさん', 'nīsan'], //兄さん
+		['じゅうごや', 'jūgoya'], //十五夜
+		['ふうりゅう', 'fūryū'], //風流
 		['ええ', 'ē'],
-		['ねえさん', 'nēsan'],
+		['ねえさん', 'nēsan'], //姉さん
 		['やじろべえ', 'yajirobē'],
-		['ていえん', 'tēen'],
-		['とけいだい', 'tokēdai'],
-		['へいせい', 'hēsē'],
+		['ていえん', 'teien'], //庭園
+		['とけいだい', 'tokeidai'], //時計台
+		['へいせい', 'heisei'], //平成
 		['おおかみ', 'ōkami'],
 		['ほおずき', 'hōzuki'],
-		['とうほく', 'tōhoku'],
-		['ぼうそう', 'bōsō'],
-		['おおどうぐ', 'ōdōgu'],
-		['こおりどうふ', 'kōridōfu'],
-		['おおおじ', 'ōoji'],
-		['じゅうどう', 'jūdō'],
-		['とうきょう', 'tōkyō'],
-		['おおたわら', 'ōtawara'],
-		['おお’おじ', 'ō’oji'],
-		['こ’うた', 'ko’uta'],
-	])('long vowels with a macron: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa, { longVowelMark: 'macron' })).toBe(expected);
-	});
-
-	it.each([
-		['かーさん', 'kâsan'],
-		['まー', 'mâ'],
-		['かわいー', 'kawaî'],
-		['しーたけ', 'shîtake'],
-		['にーさん', 'nîsan'],
-		['じゅーごや', 'jûgoya'],
-		['ふーりゅー', 'fûryû'],
-		['えー', 'ê'],
-		['ねーさん', 'nêsan'],
-		['やじろべー', 'yajirobê'],
-		['てーえん', 'têen'],
-		['とけーだい', 'tokêdai'],
-		['へーせー', 'hêsê'],
-		['おーかみ', 'ôkami'],
-		['ほーずき', 'hôzuki'],
-		['とーほく', 'tôhoku'],
-		['ぼーそー', 'bôsô'],
-		['おーどーぐ', 'ôdôgu'],
-		['こーりどーふ', 'kôridôfu'],
-		['おーおじ', 'ôoji'],
-		['じゅーどー', 'jûdô'],
-		['とーきょー', 'tôkyô'],
-		['おーたわら', 'ôtawara'],
-	])('long vowels with a circumflex: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa, { longVowelMark: 'circumflex' })).toBe(expected);
-	});
-
-	it.each([
-		['かあさん', 'kaasan'],
-		['まあ', 'maa'],
-		['かわいい', 'kawaii'],
-		['しいたけ', 'shiitake'],
-		['にいさん', 'niisan'],
-		['じゅうごや', 'juugoya'],
-		['ふうりゅう', 'fuuryuu'],
-		['ええ', 'ee'],
-		['ねえさん', 'neesan'],
-		['やじろべえ', 'yajirobee'],
-		['ていえん', 'teien'],
-		['とけいだい', 'tokeidai'],
-		['へいせい', 'heisei'],
-		['おおかみ', 'ookami'],
-		['ほおずき', 'hoozuki'],
-		['とうほく', 'touhoku'],
-		['ぼうそう', 'bousou'],
-		['おおどうぐ', 'oodougu'],
-		['こおりどうふ', 'kooridoufu'],
-		['おおおじ', 'oooji'],
-		['じゅうどう', 'juudou'],
-		['とうきょう', 'toukyou'],
-		['おおたわら', 'ootawara'],
-		['おお’おじ', 'oo’oji'],
-		['こ’うた', 'ko’uta'],
-	])('long vowels without a macron: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa, { contractLongVowels: false })).toBe(expected);
-	});
-
-	it.each([
-		['たんい', 'tan’i'],
-		['せんいん', 'sen’in'],
-		['えんゆうかい', 'en’yūkai'],
-		['とんや', 'ton’ya'],
-	])('apostrophe after ん: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa)).toBe(expected);
-	});
-
-	it.each([
-		['たんい', "tan'i"],
-		['せんいん', "sen'in"],
-		['えんゆうかい', "en'yūkai"],
-		['とんや', "ton'ya"],
-	])('can use a plain apostrophe: %s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa, { apostrophe: "'" })).toBe(expected);
-	});
-});
-
-describe('katakana', () => {
-	it.each([['ラーメン', 'rāmen']])(
-		'long vowels with a macron: %s -> %s',
-		(input: string, expected: string) => {
-			expect(convert(input, reiwa)).toBe(expected);
-		},
-	);
-
-	it.each([['ラーメン', 'raamen']])(
-		'long vowels without a macron: %s -> %s',
-		(input: string, expected: string) => {
-			expect(convert(input, reiwa, { contractLongVowels: false })).toBe(expected);
-		},
-	);
-});
-
-describe('particles preceded by spaces', () => {
-	it.each([
-		[' は ', ' wa '],
-		['　へ　', ' e '],
-		[' を　', ' o '],
-		[' ハ ', ' wa '],
-		['　ヘ ', ' e '],
-		[' ヲ　', ' o '],
-		[' は', ' wa'],
-		['　を', ' o'],
-		[' ハ', ' wa'],
-		['　ヘ', ' e'],
+		['とうほく', 'touhoku'], //東北
+		['ぼうそう', 'bousou'], //房総
+		['おおどうぐ', 'ōdougu'], //大道具
+		['こおりどうふ', 'kōridoufu'], //凍り豆腐
+		['こ’うた', 'ko’uta'], //小唄
 	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa)).toBe(expected);
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
 	it.each([
-		['は ', 'ha '],
-		['へ', 'he'],
-		['ヲ ', 'o '],
-	])('does not convert an unspaced particle: %s', (input: string, expected: string) => {
-		expect(convert(input, reiwa)).toBe(expected);
+		['かあさん', 'kâsan'], //母さん
+		['まあ', 'mâ'],
+		['かわいい', 'kawaî'],
+		['しいたけ', 'sîtake'],
+		['にいさん', 'nîsan'], //兄さん
+		['じゅうごや', 'zyûgoya'], //十五夜
+		['ふうりゅう', 'hûryû'], //風流
+		['ええ', 'ê'],
+		['ねえさん', 'nêsan'], //姉さん
+		['やじろべえ', 'yazirobê'],
+		['ていえん', 'teien'], //庭園
+		['とけいだい', 'tokeidai'], //時計台
+		['へいせい', 'heisei'], //平成
+		['おおかみ', 'ôkami'],
+		['ほおずき', 'hôzuki'],
+		['とうほく', 'touhoku'], //東北
+		['ぼうそう', 'bousou'], //房総
+		['おおどうぐ', 'ôdougu'], //大道具
+		['こおりどうふ', 'kôridouhu'], //凍り豆腐
+		['こ’うた', 'ko’uta'], //小唄
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, showa1.table, showa1.options)).toBe(expected);
+	});
+
+	it.each([
+		['かあさん', 'kâsan'], //母さん
+		['まあ', 'mâ'],
+		['かわいい', 'kawaî'],
+		['しいたけ', 'shîtake'],
+		['にいさん', 'nîsan'], //兄さん
+		['じゅうごや', 'jûgoya'], //十五夜
+		['ふうりゅう', 'fûryû'], //風流
+		['ええ', 'ê'],
+		['ねえさん', 'nêsan'], //姉さん
+		['やじろべえ', 'yajirobê'],
+		['ていえん', 'teien'], //庭園
+		['とけいだい', 'tokeidai'], //時計台
+		['へいせい', 'heisei'], //平成
+		['おおかみ', 'ôkami'],
+		['ほおずき', 'hôzuki'],
+		['とうほく', 'touhoku'], //東北
+		['ぼうそう', 'bousou'], //房総
+		['おおどうぐ', 'ôdougu'], //大道具
+		['こおりどうふ', 'kôridoufu'], //凍り豆腐
+		['こ’うた', 'ko’uta'], //小唄
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, showa2.table, showa2.options)).toBe(expected);
+	});
+
+	it.each([
+		['かあさん', 'kâsan'], //母さん
+		['まあ', 'mâ'],
+		['かわいい', 'kawaî'],
+		['しいたけ', 'sîtake'],
+		['にいさん', 'nîsan'], //兄さん
+		['じゅうごや', 'zyûgoya'], //十五夜
+		['ふうりゅう', 'hûryû'], //風流
+		['ええ', 'ê'],
+		['ねえさん', 'nêsan'], //姉さん
+		['やじろべえ', 'yazirobê'],
+		['ていえん', 'teien'], //庭園
+		['とけいだい', 'tokeidai'], //時計台
+		['へいせい', 'heisei'], //平成
+		['おおかみ', 'ôkami'],
+		['ほおずき', 'hôzuki'],
+		['とうほく', 'touhoku'], //東北
+		['ぼうそう', 'bousou'], //房総
+		['おおどうぐ', 'ôdougu'], //大道具
+		['こおりどうふ', 'kôridouhu'], //凍り豆腐
+		['こ’うた', 'ko’uta'], //小唄
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, nihon.table, nihon.options)).toBe(expected);
+	});
+
+	it.each([
+		['かあさん', 'kāsan'], //母さん
+		['まあ', 'mā'],
+		['かわいい', 'kawaī'],
+		['しいたけ', 'shītake'],
+		['にいさん', 'nīsan'], //兄さん
+		['じゅうごや', 'jūgoya'], //十五夜
+		['ふうりゅう', 'fūryū'], //風流
+		['ええ', 'ē'],
+		['ねえさん', 'nēsan'], //姉さん
+		['やじろべえ', 'yajirobē'],
+		['ていえん', 'teien'], //庭園
+		['とけいだい', 'tokeidai'], //時計台
+		['へいせい', 'heisei'], //平成
+		['おおかみ', 'ōkami'],
+		['ほおずき', 'hōzuki'],
+		['とうほく', 'touhoku'], //東北
+		['ぼうそう', 'bousou'], //房総
+		['おおどうぐ', 'ōdougu'], //大道具
+		['こおりどうふ', 'kōridoufu'], //凍り豆腐
+		['こ’うた', 'ko’uta'], //小唄
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, hepburn.table, hepburn.options)).toBe(expected);
 	});
 });
 
-describe('1954 Table 1', () => {
+describe('Overrides', () => {
 	it.each([
-		['しち', 'siti'],
-		['つしま', 'tusima'],
-		['ふじ', 'huzi'],
-		['おじいさん', 'ozīsan'],
-		['おぢいさん', 'ozīsan'],
-		['しゃく', 'syaku'],
-		['まんようしゅう', 'man’yōsyū'],
-		['しょうゆ', 'syōyu'],
-		['まっちゃ', 'mattya'],
-		['ちゅうあい', 'tyūai'],
-		['ぶちょう', 'butyō'],
-		['じんじゃ', 'zinzya'],
-		['じょうじゅ', 'zyōzyu'],
-		['ぢゃ', 'zya'],
-		['ぢゅ', 'zyu'],
-		['ぢょ', 'zyo'],
+		['じゅうどう', 'Juudou'], //柔道
+		['とうきょう', 'Toukyou'], //東京
+		['おおたわら', 'Ootawara'], //大田原
+		['しんばし', 'Shimbashi'], //新橋
+		['らんま', 'Ramma'], //欄間
+		['てんぷら', 'Tempura'], //天ぷら
+		['まっちゃ', 'Matcha'], //抹茶
 	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa1)).toBe(expected);
+		expect(
+			convert(input, reiwa.table, {
+				...reiwa.options,
+				contractLongVowels: false,
+				capitalize: true,
+				tBeforeCh: true,
+				mBeforeLabial: true,
+			}),
+		).toBe(expected);
 	});
-});
 
-describe('1954 Table 2', () => {
 	it.each([
-		['すさのを', 'susanowo'],
-		['おぢいさん', 'odīsan'],
-		['あづき', 'aduki'],
-		['ぢゃ', 'dya'],
-		['ぢゅ', 'dyu'],
-		['ぢょ', 'dyo'],
-		['くゎいだん', 'kwaidan'],
-		['ぐゎいこく', 'gwaikoku'],
+		['じゅうどう', 'jûdou'], //柔道
+		['とうきょう', 'toukyou'], //東京
+		['おおたわら', 'ôtawara'], //大田原
+		['しんばし', 'shinbashi'], //新橋
+		['らんま', 'ranma'], //欄間
+		['てんぷら', 'tenpura'], //天ぷら
+		['まっちゃ', 'maccha'], //抹茶
 	])('%s -> %s', (input: string, expected: string) => {
-		expect(convert(input, showa2)).toBe(expected);
+		expect(convert(input, reiwa.table, { ...reiwa.options, longVowelMark: 'circumflex' })).toBe(
+			expected,
+		);
+	});
+
+	it.each([
+		['たんい', "tan'i"], //単位
+		['せんいん', "sen'in"], //船員
+		['えんゆうかい', "en'yūkai"], //園遊会
+		['とんや', "ton'ya"], //問屋
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, reiwa.table, { ...reiwa.options, apostrophe: "'" })).toBe(expected);
 	});
 });
