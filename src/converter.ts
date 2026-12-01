@@ -1,11 +1,12 @@
 export type RomajiTable = Record<string, string>;
 export type LongVowelMark = 'macron' | 'circumflex';
+export type Apostrophe = '’' | "'" | '-';
 
-interface ConvertOptions {
+export interface ConvertOptions {
 	contractLongVowels?: boolean;
 	longVowelMark?: LongVowelMark;
 	capitalize?: boolean;
-	apostrophe?: string;
+	apostrophe?: Apostrophe;
 	tBeforeCh?: boolean;
 	mBeforeLabial?: boolean;
 }
