@@ -85,9 +85,9 @@ export class RomajiSettingTab extends PluginSettingTab {
 			.setName('Apostrophe to use')
 			.setDesc('')
 			.addDropdown((dropdown) => {
-				dropdown.addOption('punctuation', 'Punctuation apostrophe (’)');
-				dropdown.addOption('typewriter', "Typewriter apostrophe (')");
-				dropdown.addOption('hyphen', 'Hyphen (-)');
+				dropdown.addOption('’', 'Punctuation apostrophe (’)');
+				dropdown.addOption("'", "Typewriter apostrophe (')");
+				dropdown.addOption('-', 'Hyphen (-)');
 				dropdown.setValue(this.plugin.settings.apostrophe).onChange(async (value) => {
 					this.plugin.settings.apostrophe = value as Apostrophe;
 					await this.plugin.saveSettings();
