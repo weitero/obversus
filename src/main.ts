@@ -14,13 +14,6 @@ export default class KanaRomajiPlugin extends Plugin {
 			name: 'Convert selection to romaji',
 			callback: () => this.convertSelection(),
 		});
-		for (const id of TABLE_IDS) {
-			this.addCommand({
-				id: `convert-selection-to-romaji-${id}`,
-				name: `Convert selection to romaji (${TABLES[id].shortLabel})`,
-				callback: () => this.convertSelection(id),
-			});
-		}
 
 		this.registerEvent(
 			this.app.workspace.on('editor-menu', (menu, editor) => {
