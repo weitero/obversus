@@ -1,7 +1,8 @@
 import { Editor, Notice, Plugin } from 'obsidian';
 import { containsKana, convert } from './converter';
 import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab } from './settings';
-import { getAllTableIds, getTable, TableId } from './tables';
+import type { TableId } from './tables';
+import { getAllTableIds, getTable } from './tables';
 
 export default class KanaRomajiPlugin extends Plugin {
 	settings: KanaRomajiSettings = { ...DEFAULT_SETTINGS };
@@ -34,10 +35,12 @@ export default class KanaRomajiPlugin extends Plugin {
 	}
 
 	toRomaji(text: string, tableId: TableId = this.settings.tableId): string {
+		const t = getTable(tableId);
 		return convert(
 			text,
-			{ ...getTable(tableId).table, ...this.settings.extendedTable },
+			{ ...t.table, ...this.settings.extendedTable },
 			{
+				...t.options,
 				contractLongVowels: this.settings.contractLongVowels,
 				longVowelMark: this.settings.longVowelMark,
 				capitalize: this.settings.capitalize,
