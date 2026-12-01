@@ -249,6 +249,22 @@ describe('長音', () => {
 	});
 });
 
+describe('カタカナ', () => {
+	it.each([
+		['ラーメン', 'rāmen'],
+		['リンゴ', 'ringo'],
+		['ネコ', 'neko'],
+	])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
+	});
+
+	it.each([['ラーメン', 'raamen']])('%s -> %s', (input: string, expected: string) => {
+		expect(convert(input, reiwa.table, { ...reiwa.options, contractLongVowels: false })).toBe(
+			expected,
+		);
+	});
+});
+
 describe('Overrides', () => {
 	it.each([
 		['じゅうどう', 'Juudou'], //柔道
