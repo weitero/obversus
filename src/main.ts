@@ -3,10 +3,7 @@ import { convert } from './converter';
 import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab } from './settings';
 import type { TableId } from './tables';
 import { getAllTableIds, getTable } from './tables';
-
-function containsKana(s: string): boolean {
-	return /[\u3041-\u3096\u30a1-\u30fa]/u.test(s);
-}
+import { containsKana } from './utils';
 
 export default class KanaRomajiPlugin extends Plugin {
 	settings: KanaRomajiSettings = { ...DEFAULT_SETTINGS };
