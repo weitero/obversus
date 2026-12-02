@@ -20,7 +20,7 @@ export interface ConvertSettings {
 
 export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 	contractLongVowels: true,
-	longVowelMark: 'circumflex',
+	longVowelMark: 'macron',
 	capitalize: false,
 	apostrophe: '\u2019',
 	tBeforeCh: false,
