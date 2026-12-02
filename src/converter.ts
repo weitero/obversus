@@ -1,3 +1,5 @@
+import { katakanaToHiragana } from './utils';
+
 export type RomajiTable = Record<string, string>;
 type LongVowelMark = 'macron' | 'circumflex';
 type Apostrophe = '’' | "'";
@@ -23,15 +25,6 @@ export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 const LONG_VOWEL_KANA: Record<string, string> = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
 const MACRON: Record<string, string> = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
 const CIRCUMFLEX: Record<string, string> = { a: 'â', i: 'î', u: 'û', e: 'ê', o: 'ô' };
-
-export function katakanaToHiragana(s: string): string {
-	let r = '';
-	for (const ch of s) {
-		const c = ch.codePointAt(0)!;
-		r += c >= 0x30a1 && c <= 0x30f6 ? String.fromCodePoint(c - 0x60) : ch;
-	}
-	return r;
-}
 
 function normalizeSpaces(s: string): string {
 	return s.replace(/[ \u3000]+/gu, ' ');

@@ -1,5 +1,6 @@
 import type { ConvertOptions, RomajiTable } from './converter';
-import { DEFAULT_CONVERT_SETTINGS, katakanaToHiragana } from './converter';
+import { DEFAULT_CONVERT_SETTINGS } from './converter';
+import { katakanaToHiragana } from './utils';
 
 //直音
 const CHOKUON: RomajiTable = {
