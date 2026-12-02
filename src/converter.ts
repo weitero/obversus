@@ -1,4 +1,4 @@
-import { capitalize, katakanaToHiragana, normalizeSpaces } from './utils';
+import { capitalize, isVowel, katakanaToHiragana, normalizeSpaces } from './utils';
 
 export type RomajiTable = Record<string, string>;
 type LongVowelMark = 'macron' | 'circumflex';
@@ -38,10 +38,6 @@ function lookup(
 		}
 	}
 	return null;
-}
-
-function isVowel(c: string): boolean {
-	return c.length == 1 && 'aiueo'.includes(c);
 }
 
 export type ConvertOptions = Partial<ConvertSettings>;

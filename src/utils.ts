@@ -14,3 +14,7 @@ export function normalizeSpaces(s: string): string {
 export function capitalize(s: string): string {
 	return s.charAt(0).toUpperCase() + s.slice(1);
 }
+
+export function isVowel(ch: string): boolean {
+	return ch.length === 1 && 'aiueo'.includes(ch);
+}
