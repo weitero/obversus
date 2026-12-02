@@ -114,8 +114,8 @@ export class RomajiSettingTab extends PluginSettingTab {
 				},
 			},
 			{
-				name: 'Capitalize words',
-				desc: "Uppercase each word's first letter; lowercase 'no' between words stays unchanged.",
+				name: 'Capitalize first letter',
+				desc: 'Uppercase the first non-whitespace character in the result.',
 				control: {
 					type: 'toggle',
 					key: 'capitalize',
