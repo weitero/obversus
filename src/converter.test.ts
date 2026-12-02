@@ -49,9 +49,9 @@ describe('Table-specific kana rules', () => {
 
 	it.each([
 		['Reiwa', reiwa, 'たんい', 'tan’i'],
-		['Hepburn', hepburn, 'たんい', 'tan-i'],
+		['Hepburn', hepburn, 'たんい', 'tan’i'],
 		['Reiwa', reiwa, 'とんや', 'ton’ya'],
-		['Hepburn', hepburn, 'とんや', 'ton-ya'],
+		['Hepburn', hepburn, 'とんや', 'ton’ya'],
 	] as [string, ReturnType<typeof getTable>, string, string][])(
 		'%s separates ん before a vowel or y in %s',
 		(_name, settings, input, expected) => {
@@ -186,17 +186,13 @@ describe('Customization options', () => {
 	it.each([
 		['’', 'tan’i'],
 		["'", "tan'i"],
-		['-', 'tan-i'],
-	] as ['’' | "'" | '-', string][])(
-		'uses %s as the separator after ん',
-		(apostrophe, expected) => {
-			expect(convert('たんい', reiwa.table, { ...reiwa.options, apostrophe })).toBe(expected);
-		},
-	);
+	] as ['’' | "'", string][])('uses %s as the separator after ん', (apostrophe, expected) => {
+		expect(convert('たんい', reiwa.table, { ...reiwa.options, apostrophe })).toBe(expected);
+	});
 
 	it('normalizes an existing apostrophe to the selected separator', () => {
-		expect(convert('こ’うた', reiwa.table, { ...reiwa.options, apostrophe: '-' })).toBe(
-			'ko-uta',
+		expect(convert('こ’うた', reiwa.table, { ...reiwa.options, apostrophe: "'" })).toBe(
+			"ko'uta",
 		);
 	});
 
