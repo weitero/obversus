@@ -6,3 +6,7 @@ export function katakanaToHiragana(katakana: string): string {
 	}
 	return hiragana;
 }
+
+export function normalizeSpaces(s: string): string {
+	return s.trim().replace(/[ \u3000]+/gu, ' ');
+}
