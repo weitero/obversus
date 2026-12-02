@@ -1,12 +1,18 @@
 # Obversus (Obsidian plugin)
 
-Select kana, run Convert selection to romaji, and the selection is replaced in
-place. It works in the note body, the inline title, and property (YAML) values.
+Select kana and run **Convert selection to romaji** to replace the selection
+with a Latin-letter rendering of the written kana.
 
-This plugin was designed initially to generate consistent romaji texts for kana names
-found in Kojiki and Nihon-Shoki to use them as note title to make it easier when
-writing links and references. This conversion is based purely on mapping tables
-and simple rules, without any semantic analysis of the texts being processed.
+Obversus began as a way to write kana names from the _Kojiki_ and _Nihon Shoki_
+consistently in romaji for note titles and links. It maps written kana rather
+than inferring pronunciation. With a built-in table and long-vowel contraction
+enabled, `とうり`, `とおり`, and `とり` become `touri`, `tōri` (or `tôri`), and
+`tori`. The first two can sound alike, but their outputs preserve which kana
+spelling was used; a pronunciation-based rendering could collapse that
+distinction. Historical spellings follow the same principle: in the built-in
+tables, `おほ` (as in `おほみかみ`) becomes `oho`, though the modern spelling is
+`おお`. Conversion uses the selected table and simple rules. It has no
+third-party runtime dependencies or linguistic analyzers.
 
 ## About the name
 
@@ -14,97 +20,137 @@ _Obversus_ is Latin for "turned toward" (from _obvertere_) and the source of the
 English word _obverse_. It is pronounced ob-VER-sus. The plugin turns your kana
 toward the Latin alphabet.
 
-## Setup
+## Installation
 
-1. Settings > Obversus: choose the default conversion table (2025 guideline,
-   1954 Table 1/Kunrei-shiki, 1954 Table 2).
-2. Settings > Hotkeys: bind keys to the commands you use. Use hotkeys (not the
-   command palette) for the title and property fields, so the selection keeps
-   focus.
+### Manual
 
-## Using a specific table
+1. Clone the [repository](https://github.com/weitero/obversus) and build the
+   plugin:
 
-- Right-click selected kana in the note editor:
-    - **To romaji** uses the default table from settings.
-    - **To romaji (2025)**, **To romaji (1954 Table 1)**, **To romaji (1954
-      Table 2)** always use that table.
-- The same choices exist as commands ("Convert selection to romaji (2025),"
-  etc.), which also work in the inline title and property fields when bound to
-  hotkeys.
-- Menu and command names come from `shortLabel` in `tables.ts`.
+    ```sh
+    git clone https://github.com/weitero/obversus.git
+    cd obversus
+    npm install
+    npm run build
+    ```
 
-# Build
+2. Copy the generated `main.js` and `manifest.json` into
+   `<vault>/.obsidian/plugins/obversus/`.
+3. Reload Obsidian, then enable **Obversus** under
+   **Settings -> Community plugins**.
 
-```sh
-npm install
-npm run build
-```
+## Usage
 
-Copy `main.js` and `manifest.json` into `<vault>/.obsidian/plugins/obversus/`.
+In **Settings -> Obversus**, choose the **Default conversion table**. The
+**Convert selection to romaji** command uses this table. In the note editor,
+right-click a kana selection to choose **To romaji -** followed by a table name.
+The menu offers Kunrei-shiki (2025), Kunrei-shiki (1954) Table 1, Kunrei-shiki
+(1954) Table 2, Nihon-shiki, and Hepburn-style; each entry uses its named table.
+
+To convert a selection in an inline title or property value, assign **Convert
+selection to romaji** a hotkey in **Settings -> Hotkeys**. The command palette
+may move focus away from the selection.
 
 ## Conversion rules
 
-> These rules are based on the 2025 Cabinet Notice.
+> The Kunrei-shiki (2025) table follows the 2025 Cabinet Notice; the other
+> tables follow their named romanization systems. Each table supplies the option
+> defaults unless customization is enabled.
 
-- All non-kana characters are preserved except ー, which marks long vowels and
-  will be removed after conversion; and full-width spaces, which are normalized
-  to half-width spaces.
-- ん is written as n, and gets before a vowel or y an apostrophe (tan’i).
-- っ is represented by repeating the following consonant. When the consonant
-  is two characters, the first character (s of sh, c of ch, etc.) is
-  repeated. See Known Limits about trailing っ.
-- Long vowels are contracted by default:
-    - A repeated vowel or vowel sequence is written with one marked vowel:
-      かあ → kā, しい → shī, じゅう → jū, ええ/ていえん → ē/tēen,
-      おお/とう → ō/tō.
-    - `ー` after a kana ending in a vowel is contracted in the same way:
-      かー → kā, ラーメン → rāmen.
-    - The mark can be changed in Settings from a macron (`ā, ī, ū, ē, ō`) to
-      a circumflex (`â, î, û, ê, ô`).
-- Disabling **Contract long vowels** leaves both long-vowel forms expanded:
-  かあ → kaasan, じゅう → juugoya, ラーメン → raamen. The marks are not used
-  in this mode.
-- To keep adjacent vowels separate, insert an apostrophe between them:
-  こ’うし → ko’ushi, こ'うし → ko'ushi.
-- Capitalization can be enabled in settings. When enabled, the first
-  non-whitespace character at the start of the converted text and after each
-  whitespace is uppercased (for example, `yama no kami` becomes
-  `Yama no Kami`). Other characters are unchanged. The standalone word `no`
-  stays lowercase when surrounded by whitespace, preserving the romanized
-  particle の.
-- Particles (は, へ, を) are converted literally (ha, he, o), except when
-  preceded by a half- or full-width space, when they become wa, e, o. This
-  also applies to katakana. Full-width spaces are normalized to half-width.
+- Katakana is normalized to hiragana before lookup. Unmapped characters pass
+  through after that normalization. Runs of ASCII and/or full-width spaces
+  collapse to one ASCII space.
+- `ん` is normally written as `n`; Hepburn-style writes it as `m` before a
+  mapped kana whose romaji starts with `b`, `p`, or `m`. A separator is inserted
+  before a following kana whose romaji starts with a vowel or `y`. Choose `’`,
+  `'`, or `-`; existing apostrophes are normalized to the selected form.
+  Hepburn-style defaults to `-`; both options can be customized.
+- Before a kana mapped to a consonant, `っ` repeats the first romaji letter (`
+ざっし` -> `zasshi`, `にっちょく` -> `nicchoku`). **Use t for っ before ch**
+  changes the doubled `c` to `t`; Hepburn-style enables this option. If no
+  mapped consonant follows, `っ` is preserved.
+- By default, a repeated vowel contracts when the following kana matches the
+  preceding romaji vowel (`かあ` -> `kā` or `kâ`). Kunrei-shiki (2025) and
+  Hepburn-style use macrons by default; Kunrei-shiki (1954) Table 1,
+  Kunrei-shiki (1954) Table 2, and Nihon-shiki use circumflexes. Different-vowel
+  sequences such as `とう` and `ていえん` remain `tou` and `teien`.
+- By default, a `ー` after converted romaji ending in a vowel contracts in the
+  same way (`ラーメン` -> `rāmen` or `râmen`); without a preceding vowel it is
+  preserved. When customization is enabled, **Long vowel mark** sets the mark.
+- With customization enabled, turning off **Contract long vowels** leaves
+  repeated vowels and `ー` uncontracted (`かあさん` -> `kaasan`, `ラーメン` ->
+  `raamen`).
+- Insert an apostrophe to keep adjacent vowels separate when they would
+  otherwise contract: `か’あ` -> `ka’a`. Apostrophes in the input are written
+  using the selected separator.
+- **Capitalize words** uppercases the first non-whitespace character at the
+  beginning and after each whitespace. A standalone lowercase `no` between words
+  remains lowercase.
+- In the built-in tables, は maps to `ha` and へ to `he`. を maps to `o` in most
+  tables and `wo` in Kunrei-shiki (1954) Table 2 and Nihon-shiki. These kana are
+  mapped literally, not differently based on sentence context.
+
+## Differences from the 2025 Cabinet Notice
+
+The [2025 Cabinet
+Notice](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/94303201_01.pdf)
+also gives conventions that depend on sentence or name context. Obversus does
+not infer these:
+
+- **Particles:** The Notice writes particles は, へ, and を as `wa`, `e`, and
+  `o`. Obversus does not detect particle use: built-in tables map は/へ as
+  `ha`/`he`, and を as `o` except in Kunrei-shiki (1954) Table 2 and
+  Nihon-shiki, which use `wo`.
+- **Names and capitalization:** The Notice says to capitalize proper nouns and
+  respect people's and organizations' preferred spellings. Obversus does not
+  recognize names or store per-name spellings. **Capitalize words** capitalizes
+  after whitespace (except lowercase `no` between words), rather than
+  identifying proper nouns; custom kana mappings apply globally.
+- **Sentence and word boundaries:** The Notice uses commas and periods as
+  delimiters and permits hyphens between parts of compounds. Obversus does not
+  detect sentence or compound boundaries; existing punctuation and hyphens pass
+  through unchanged.
+- **Scope:** The Notice guides writing modern Japanese in general use; it
+  excludes specialist fields and sounds used only in foreign words or particular
+  regions. Obversus does not identify these contexts; see **Known limits** for
+  built-in table coverage.
+
+The Notice writes `ん` as `n`, uses an apostrophe to mark a break, and doubles
+`c` before `ch`. **Hepburn-style** instead defaults to `m` before labials, `-`
+as the separator after ん, and `t` before `ch`; these options can be customized.
 
 ## Known limits
 
-- A trailing っ, or a っ followed by a vowel, is left as is.
-- Conversion in title and properties works only in viewing mode.
-- This plugin does not support foreign sounds written in kana (for example, フェ
-  ア), as such sounds are not included in the builtin tables. But these can be
-  added via the Extended Table in Settings should you wish. However, converting
-  foreign word written in katakana to romaji is really a bad idea as it benefits
-  no one. (Imagine writing 'fair' as 'フェア' and then converting it to 'fea',
-  which is unreadable for both English and Japanese speakers.)
+- Inline titles and property values must be editable before they can be
+  converted.
+- Built-in tables do not cover every kana combination. Some, such as `フェ`, may
+  be only partially romanized; add one- or two-kana mappings in **Settings ->
+  Custom kana mappings**.
 
-## Sources and disclaimer
+## Sources and notes
 
-The conversion tables are based on the Cabinet notice "[ローマ字のつづり
-方](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html)"
+The Kunrei-shiki (2025) table is based on the Cabinet notice [ローマ字のつづり
+方](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html)
 (令和7年内閣告示第4号), published by the Agency for Cultural Affairs.
 
-The two "1954" tables are kept for backward compatibility. That notice ([昭和29
-年内閣告示第1
-号](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html))
-was abolished by the 2025 notice. Their spellings are taken from the comparison
-table (対照表) of the 2025 notice.
+Kunrei-shiki (1954) Table 1 and Kunrei-shiki (1954) Table 2 are retained for
+backward compatibility. Their spellings follow the comparison table (対照表) in
+the 2025 notice. The original [1954
+notice](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html)
+was also consulted; it was abolished by the 2025 notice.
 
-Additional romanization data not stated in the above notices (i.e. using t forっ
-before ch and m for ん before b, p, and m) were checked against [ローマ字
+The Nihon-shiki and Hepburn-style tables also draw on the Japanese Wikipedia
+articles on [Nihon-shiki](https://ja.wikipedia.org/wiki/日本式ローマ字) and
+[Hepburn romanization](https://ja.wikipedia.org/wiki/ヘボン式ローマ字), and the
+historical [Japanese-English and English-Japanese
+Dictionary](https://en.wikisource.org/wiki/A_Japanese-English_and_English-Japanese_Dictionary).
+Their source links are noted alongside the table definitions in
+[src/tables.ts](./src/tables.ts).
+
+The use of `t` for っ before `ch` and `m` for ん before `b`, `p`, or `m` was
+also checked against [ローマ字
 表](https://jgrammar.life.coocan.jp/ja/data/rohmaji2.htm).
 
-All pages accessed 20 November 2026. The tables were transcribed and adapted for
-this plugin.
-
-Obversus isn't affiliated with or endorsed by the Agency for Cultural Affairs.
-It may contain errors and isn't an authoritative source for official documents.
+Obversus is independent and is not made or endorsed by the Agency for Cultural
+Affairs. The tables are transcribed and adapted, so errors are possible; check
+the linked notices for official guidance.
