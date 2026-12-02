@@ -242,39 +242,31 @@ const TABLES: Record<
 		label: 'Kunrei-shiki (2025)',
 		shortLabel: '訓令式令和7年',
 		table: REIWA,
-		options: {
-			...DEFAULT_CONVERT_SETTINGS,
-			longVowelMark: 'macron',
-		},
+		options: { ...DEFAULT_CONVERT_SETTINGS },
 	},
 	showa1: {
 		label: 'Kunrei-shiki (1954) Table 1',
 		shortLabel: '訓令式昭和29年第1表',
 		table: SHOWA1,
-		options: { ...DEFAULT_CONVERT_SETTINGS },
+		options: { ...DEFAULT_CONVERT_SETTINGS, longVowelMark: 'circumflex' },
 	},
 	showa2: {
 		label: 'Kunrei-shiki (1954) Table 2',
 		shortLabel: '訓令式昭和29年第2表',
 		table: SHOWA2,
-		options: { ...DEFAULT_CONVERT_SETTINGS },
+		options: { ...DEFAULT_CONVERT_SETTINGS, longVowelMark: 'circumflex' },
 	},
 	nihon: {
 		label: 'Nihon-shiki',
 		shortLabel: '日本式',
 		table: NIHON,
-		options: { ...DEFAULT_CONVERT_SETTINGS },
+		options: { ...DEFAULT_CONVERT_SETTINGS, longVowelMark: 'circumflex' },
 	},
 	hepburn: {
 		label: 'Hepburn-style',
 		shortLabel: 'ヘボン式',
 		table: HEPBURN,
-		options: {
-			...DEFAULT_CONVERT_SETTINGS,
-			longVowelMark: 'macron',
-			tBeforeCh: true,
-			mBeforeLabial: true,
-		},
+		options: { ...DEFAULT_CONVERT_SETTINGS, tBeforeCh: true, mBeforeLabial: true },
 	},
 };
 
