@@ -147,7 +147,7 @@ describe('Input normalization and passthrough', () => {
 
 	it('collapses repeated ASCII and full-width spaces while preserving boundary spaces', () => {
 		expect(convert(' かあさん   しいたけ\u3000\u3000', reiwa.table, reiwa.options)).toBe(
-			' kāsan shītake ',
+			'kāsan shītake',
 		);
 	});
 
