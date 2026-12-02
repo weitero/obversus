@@ -24,10 +24,6 @@ const LONG_VOWEL_KANA: Record<string, string> = { a: 'あ', i: 'い', u: 'う', 
 const MACRON: Record<string, string> = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
 const CIRCUMFLEX: Record<string, string> = { a: 'â', i: 'î', u: 'û', e: 'ê', o: 'ô' };
 
-export function containsKana(s: string): boolean {
-	return /[\u3041-\u3096\u30a1-\u30fa]/u.test(s);
-}
-
 export function katakanaToHiragana(s: string): string {
 	let r = '';
 	for (const ch of s) {

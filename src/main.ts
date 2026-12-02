@@ -1,8 +1,12 @@
 import { Editor, Notice, Plugin } from 'obsidian';
-import { containsKana, convert } from './converter';
+import { convert } from './converter';
 import { DEFAULT_SETTINGS, KanaRomajiSettings, RomajiSettingTab } from './settings';
 import type { TableId } from './tables';
 import { getAllTableIds, getTable } from './tables';
+
+function containsKana(s: string): boolean {
+	return /[\u3041-\u3096\u30a1-\u30fa]/u.test(s);
+}
 
 export default class KanaRomajiPlugin extends Plugin {
 	settings: KanaRomajiSettings = { ...DEFAULT_SETTINGS };
