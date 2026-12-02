@@ -6,7 +6,6 @@ import {
 	normalizeSpaces,
 } from './utils';
 
-export type RomajiTable = Record<string, string>;
 type LongVowelMark = 'macron' | 'circumflex';
 type Apostrophe = '\u2019' | '\u0027';
 
@@ -19,6 +18,8 @@ export interface ConvertSettings {
 	mBeforeLabial: boolean;
 }
 
+export type ConvertOptions = Partial<ConvertSettings>;
+
 export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 	contractLongVowels: true,
 	longVowelMark: 'circumflex',
@@ -28,9 +29,7 @@ export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 	mBeforeLabial: false,
 };
 
-const LONG_VOWEL_KANA: Record<string, string> = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
-const MACRON: Record<string, string> = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
-const CIRCUMFLEX: Record<string, string> = { a: 'â', i: 'î', u: 'û', e: 'ê', o: 'ô' };
+export type RomajiTable = Record<string, string>;
 
 function lookup(
 	i: number,
@@ -46,7 +45,10 @@ function lookup(
 	return null;
 }
 
-export type ConvertOptions = Partial<ConvertSettings>;
+const LONG_VOWEL_KANA: Record<string, string> = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
+const MACRON: Record<string, string> = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
+const CIRCUMFLEX: Record<string, string> = { a: 'â', i: 'î', u: 'û', e: 'ê', o: 'ô' };
+
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
 	const o = { ...DEFAULT_CONVERT_SETTINGS, ...options };
 	const markedVowels = options.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
