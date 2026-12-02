@@ -241,7 +241,10 @@ const TABLES: Record<
 		label: 'Kunrei-shiki (2025)',
 		shortLabel: '訓令式令和7年',
 		table: REIWA,
-		options: { ...DEFAULT_CONVERT_SETTINGS, longVowelMark: 'macron' },
+		options: {
+			...DEFAULT_CONVERT_SETTINGS,
+			longVowelMark: 'macron',
+		},
 	},
 	showa1: {
 		label: 'Kunrei-shiki (1954) Table 1',
@@ -268,7 +271,6 @@ const TABLES: Record<
 		options: {
 			...DEFAULT_CONVERT_SETTINGS,
 			longVowelMark: 'macron',
-			apostrophe: '-',
 			tBeforeCh: true,
 			mBeforeLabial: true,
 		},
