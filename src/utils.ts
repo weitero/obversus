@@ -8,5 +8,5 @@ export function katakanaToHiragana(katakana: string): string {
 }
 
 export function normalizeSpaces(s: string): string {
-	return s.trim().replace(/[ \u3000]+/gu, ' ');
+	return s.trim().replaceAll(/[ \u3000]+/g, ' ');
 }
