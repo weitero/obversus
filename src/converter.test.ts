@@ -105,7 +105,7 @@ describe('Long-vowel handling', () => {
 	});
 
 	it('uses the default conversion options when none are provided', () => {
-		expect(convert('かあさん', reiwa.table)).toBe('kâsan');
+		expect(convert('かあさん', reiwa.table)).toBe('kāsan');
 	});
 
 	it('contracts the katakana long-vowel mark', () => {
