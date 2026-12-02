@@ -51,7 +51,7 @@ export type ConvertOptions = Partial<ConvertSettings>;
 
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
 	const o = { ...DEFAULT_CONVERT_SETTINGS, ...options };
-	const markedVowels = options.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
+	const markedVowels = o.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
 
 	const kana = normalizeSpaces(katakanaToHiragana(input));
 	const out: string[] = [];
