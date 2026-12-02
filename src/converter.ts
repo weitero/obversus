@@ -42,23 +42,7 @@ function normalizeSpaces(s: string): string {
 }
 
 function capitalize(s: string) {
-	return s.replace(
-		/(^|\s)(\S)/gu,
-		(match: string, boundary: string, c: string, offset: number, text: string) => {
-			const wordStart = offset + boundary.length;
-			const before = wordStart > 0 ? text[wordStart - 1] : undefined;
-			const after = text[wordStart + 2];
-			const isSpacedNo =
-				c.toLowerCase() === 'n' &&
-				text.slice(wordStart, wordStart + 2).toLowerCase() === 'no' &&
-				before !== undefined &&
-				/\s/u.test(before) &&
-				after !== undefined &&
-				/\s/u.test(after);
-
-			return isSpacedNo ? match : boundary + c.toUpperCase();
-		},
-	);
+	return s.replace(/^(\s*\S)/u, (first) => first.toUpperCase());
 }
 
 function lookup(

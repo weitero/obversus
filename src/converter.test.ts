@@ -196,30 +196,21 @@ describe('Customization options', () => {
 		);
 	});
 
-	it('capitalizes the first letter of each word', () => {
+	it('capitalizes only the first letter of the result', () => {
 		expect(
 			convert('じゅうごや かあさん', reiwa.table, {
 				...reiwa.options,
 				capitalize: true,
 			}),
-		).toBe('Jūgoya Kāsan');
+		).toBe('Jūgoya kāsan');
 	});
 
-	it('leaves standalone lowercase "no" between words unchanged', () => {
+	it('leaves the rest of the result lowercase after the first letter', () => {
 		expect(
 			convert('やま の て', reiwa.table, {
 				...reiwa.options,
 				capitalize: true,
 			}),
-		).toBe('Yama no Te');
-	});
-
-	it('capitalizes "no" at the beginning and end of a phrase', () => {
-		expect(
-			convert('の て の', reiwa.table, {
-				...reiwa.options,
-				capitalize: true,
-			}),
-		).toBe('No Te No');
+		).toBe('Yama no te');
 	});
 });
