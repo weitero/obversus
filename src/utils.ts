@@ -8,7 +8,11 @@ export function katakanaToHiragana(katakana: string): string {
 }
 
 export function normalizeSpaces(s: string): string {
-	return s.trim().replaceAll(/[ \u3000]+/g, ' ');
+	return s.trim().replaceAll(/[\u0020\u3000]+/g, ' ');
+}
+
+export function normalizeApostrophe(s: string, apostrophe: string): string {
+	return s.replaceAll(/[\u2019\u0027]+/g, apostrophe);
 }
 
 export function capitalize(s: string): string {

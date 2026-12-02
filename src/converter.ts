@@ -1,8 +1,14 @@
-import { capitalize, isVowel, katakanaToHiragana, normalizeSpaces } from './utils';
+import {
+	capitalize,
+	isVowel,
+	katakanaToHiragana,
+	normalizeApostrophe,
+	normalizeSpaces,
+} from './utils';
 
 export type RomajiTable = Record<string, string>;
 type LongVowelMark = 'macron' | 'circumflex';
-type Apostrophe = '’' | "'";
+type Apostrophe = '\u2019' | '\u0027';
 
 export interface ConvertSettings {
 	contractLongVowels: boolean;
@@ -17,7 +23,7 @@ export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 	contractLongVowels: true,
 	longVowelMark: 'circumflex',
 	capitalize: false,
-	apostrophe: '’',
+	apostrophe: '\u2019',
 	tBeforeCh: false,
 	mBeforeLabial: false,
 };
@@ -116,7 +122,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		i += 1;
 	}
 
-	const res = out.join('').replace(/[’'ʼ]/gu, o.apostrophe);
+	const res = normalizeApostrophe(out.join(''), o.apostrophe);
 	if (o.capitalize) {
 		return capitalize(res);
 	}
