@@ -1,4 +1,4 @@
-import { katakanaToHiragana, normalizeSpaces } from './utils';
+import { capitalize, katakanaToHiragana, normalizeSpaces } from './utils';
 
 export type RomajiTable = Record<string, string>;
 type LongVowelMark = 'macron' | 'circumflex';
@@ -25,10 +25,6 @@ export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 const LONG_VOWEL_KANA: Record<string, string> = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
 const MACRON: Record<string, string> = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
 const CIRCUMFLEX: Record<string, string> = { a: 'â', i: 'î', u: 'û', e: 'ê', o: 'ô' };
-
-function capitalize(s: string) {
-	return s.replace(/^(\s*\S)/u, (first) => first.toUpperCase());
-}
 
 function lookup(
 	i: number,
