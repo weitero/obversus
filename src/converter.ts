@@ -1,6 +1,6 @@
 export type RomajiTable = Record<string, string>;
 type LongVowelMark = 'macron' | 'circumflex';
-type Apostrophe = '’' | "'" | '-';
+type Apostrophe = '’' | "'";
 
 export interface ConvertSettings {
 	contractLongVowels: boolean;
@@ -155,7 +155,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		i += 1;
 	}
 
-	const res = out.join('').replace(/['’]/gu, o.apostrophe);
+	const res = out.join('').replace(/[’'ʼ]/gu, o.apostrophe);
 	if (o.capitalize) {
 		return capitalize(res);
 	}
