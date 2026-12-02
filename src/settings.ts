@@ -75,7 +75,7 @@ export class RomajiSettingTab extends PluginSettingTab {
 			},
 			{
 				name: 'Customization defaults',
-				desc: 'Load the selected table’s defaults into the six options below.',
+				desc: "Load the selected table's defaults into the six options below.",
 				render: (setting) => {
 					setting.addButton((button) =>
 						button
@@ -131,7 +131,6 @@ export class RomajiSettingTab extends PluginSettingTab {
 					options: {
 						'’': 'Punctuation apostrophe (’)',
 						"'": "Typewriter apostrophe (')",
-						'-': 'Hyphen (-)',
 					},
 					disabled: () => !this.plugin.settings.customizationEnabled,
 				},
