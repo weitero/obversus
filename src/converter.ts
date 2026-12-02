@@ -53,8 +53,9 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 	const o = { ...DEFAULT_CONVERT_SETTINGS, ...options };
 	const markedVowels = o.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
 
+	//preprocessing
 	const kana = normalizeSpaces(katakanaToHiragana(input));
-	const out: string[] = [];
+	const romaji: string[] = [];
 	let lastKana = -1;
 
 	let i = 0;
@@ -64,11 +65,11 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 		//撥音
 		if (ch === 'ん') {
 			const next = lookup(i + 1, table, kana);
-			out.push(
+			romaji.push(
 				(o.mBeforeLabial && next && /^[bpm]/.test(next.romaji) ? 'm' : 'n') +
 					(next && /^[aiueoy]/.test(next.romaji) ? o.apostrophe : ''),
 			);
-			lastKana = out.length - 1;
+			lastKana = romaji.length - 1;
 			i += 1;
 			continue;
 		}
@@ -78,20 +79,20 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 			const next = lookup(i + 1, table, kana);
 			const firstRomaji = next?.romaji[0];
 			if (firstRomaji && !isVowel(firstRomaji)) {
-				out.push(o.tBeforeCh && firstRomaji === 'c' ? 't' : firstRomaji);
+				romaji.push(o.tBeforeCh && firstRomaji === 'c' ? 't' : firstRomaji);
 				lastKana = -1;
 				i += 1;
 				continue;
 			}
 		}
 
-		const justConverted = lastKana >= 0 && lastKana === out.length - 1;
-		const prevRomaji = justConverted ? out[lastKana] : undefined;
+		const justConverted = lastKana >= 0 && lastKana === romaji.length - 1;
+		const prevRomaji = justConverted ? romaji[lastKana] : undefined;
 		const prevVowel = prevRomaji?.slice(-1) ?? '';
 
 		//長音符
 		if (ch === 'ー' && prevRomaji && isVowel(prevVowel)) {
-			out[lastKana] = o.contractLongVowels
+			romaji[lastKana] = o.contractLongVowels
 				? prevRomaji.slice(0, -1) + markedVowels[prevVowel]
 				: prevRomaji + prevVowel;
 			lastKana = -1;
@@ -106,7 +107,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 			isVowel(prevVowel) &&
 			(LONG_VOWEL_KANA[prevVowel] ?? '').includes(ch)
 		) {
-			out[lastKana] = prevRomaji.slice(0, -1) + markedVowels[prevVowel];
+			romaji[lastKana] = prevRomaji.slice(0, -1) + markedVowels[prevVowel];
 			lastKana = -1;
 			i += 1;
 			continue;
@@ -114,17 +115,18 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 
 		const m = lookup(i, table, kana);
 		if (m) {
-			out.push(m.romaji);
-			lastKana = out.length - 1;
+			romaji.push(m.romaji);
+			lastKana = romaji.length - 1;
 			i += m.len;
 			continue;
 		}
 
-		out.push(ch);
+		romaji.push(ch);
 		i += 1;
 	}
 
-	const res = normalizeApostrophe(out.join(''), o.apostrophe);
+	//postprocessing
+	const res = normalizeApostrophe(romaji.join(''), o.apostrophe);
 	if (o.capitalize) {
 		return capitalize(res);
 	}
