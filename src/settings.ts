@@ -14,7 +14,7 @@ export interface KanaRomajiSettings extends ConvertSettings {
 
 export const DEFAULT_SETTINGS: KanaRomajiSettings = {
 	...DEFAULT_CONVERT_SETTINGS,
-	tableId: 'nihon',
+	tableId: 'reiwa',
 	extendedTable: {},
 	customizationEnabled: false,
 };
