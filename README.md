@@ -23,6 +23,11 @@ _Obversus_ is Latin for "turned toward" (from _obvertere_) and the source of the
 English word _obverse_. It is pronounced ob-VER-sus. The plugin turns your kana
 toward the Latin alphabet.
 
+## Privacy
+
+Obversus converts text locally and does not send your notes or other vault data
+anywhere.
+
 ## Installation
 
 ### Manual
@@ -58,7 +63,7 @@ note editor, inline titles, and property values. For inline titles and
 properties, assign the command a hotkey in **Settings -> Hotkeys**; the command
 palette may move focus away from the selection.
 
-The right-click menu is available only in the note editor. Right-click a kana
+The context menu is available only in the note editor. Open it on a kana
 selection to choose **To romaji -** followed by a table name:
 
 - Kunrei-shiki (2025)
@@ -71,9 +76,8 @@ Each menu entry uses its named table.
 
 ## Plugin-specific romanization rules
 
-1. Katakana are normalized to hiragana before romanization. Characters without a
-   table entry then remain unchanged, so unsupported katakana appears as
-   hiragana.
+1. Katakana are normalized to hiragana before romanization. Characters without
+   a table entry then remain unchanged.
 2. Obversus inserts an apostrophe after ん when the next kana's romanization
    starts with a vowel or y. It uses U+2019 (’) by default, as in the 2025
    Cabinet Notice. To use U+0027 ('), enable customization and select it under
@@ -101,8 +105,9 @@ Each menu entry uses its named table.
 - Inline titles and property values must be editable before they can be
   romanized.
 - Built-in tables do not cover every kana combination. Some, such as フェ, may
-  be only partially romanized; add one- or two-kana mappings in **Settings ->
-  Custom kana mappings**.
+  be only partially romanized. Custom kana mappings override matching entries in
+  every table; add one- or two-kana mappings in **Settings -> Custom kana
+  mappings**.
 
 ## Sources
 
