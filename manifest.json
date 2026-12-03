@@ -5,7 +5,7 @@
 	"minAppVersion": "1.13.0",
 	"description": "Convert selected kana to romaji in place, using the 2025 or 1954 romanization tables.",
 	"author": "weitero",
-	"authorUrl": "",
+	"authorUrl": "https://github.com/weitero",
 	"fundingUrl": "",
 	"isDesktopOnly": false
 }
