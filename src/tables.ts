@@ -290,7 +290,7 @@ export function addEntry(
 	const k = kana.trim();
 	const r = romaji.trim();
 
-	if (!/^[\u3041-\u3096\u30a1-\u30fa\u30fc]{1,2}$/u.test(k))
+	if (!/^[\u3041-\u3096\u30a1-\u30fa\u30fc]{1,2}$/.test(k))
 		return { ok: false, err: '`kana` must be one or two kana characters.' };
 	if (r === '' || /\s/.test(r))
 		return { ok: false, err: '`romaji` must be one word with no spaces.' };
