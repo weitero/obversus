@@ -1,9 +1,9 @@
-# Obversus (Obsidian plugin)
+# Tsuzuri (Obsidian plugin)
 
 Select kana and run **Convert selection to romaji** to replace the selection
 with a Latin-letter rendering of the written kana.
 
-Obversus began as a way to write kana names from the _Kojiki_ and _Nihon Shoki_
+Tsuzuri began as a way to write kana names from the _Kojiki_ and _Nihon Shoki_
 consistently in romaji for note titles and links. It maps written kana rather
 than inferring pronunciation, as the [examples below](#examples) illustrate.
 Romanization uses the selected table and simple rules, with no third-party
@@ -19,39 +19,39 @@ runtime dependencies or linguistic analyzers.
 
 ## Privacy
 
-Obversus converts text locally and does not send your notes or other vault data
+Tsuzuri converts text locally and does not send your notes or other vault data
 anywhere.
 
 ## Installation
 
 ### Manual
 
-1. Clone the [repository](https://github.com/weitero/obversus) and build the
+1. Clone the [repository](https://github.com/weitero/tsuzuri) and build the
    plugin:
 
     ```sh
-    git clone https://github.com/weitero/obversus.git
-    cd obversus
+    git clone https://github.com/weitero/tsuzuri.git
+    cd tsuzuri
     npm install
     npm run build
     ```
 
 2. Copy the generated `main.js` and `manifest.json` into
-   `<vault>/.obsidian/plugins/obversus/`.
-3. Reload Obsidian, then enable **Obversus** under **Settings -> Community
+   `<vault>/.obsidian/plugins/tsuzuri/`.
+3. Reload Obsidian, then enable **Tsuzuri** under **Settings -> Community
    plugins**.
 
 ### BRAT (beta)
 
 1. Install and enable BRAT from **Settings -> Community plugins**.
 2. Open the command palette and run **BRAT: Add a beta plugin for testing**.
-3. Enter `weitero/obversus` and select **Add Plugin**.
+3. Enter `weitero/tsuzuri` and select **Add Plugin**.
 4. After BRAT confirms installation, refresh the community plugins list if
-   needed, then enable **Obversus**.
+   needed, then enable **Tsuzuri**.
 
 ## Usage
 
-In **Settings -> Obversus**, choose the **Default conversion table**. **Convert
+In **Settings -> Tsuzuri**, choose the **Default conversion table**. **Convert
 selection to romaji** uses this table and is available for selections in the
 note editor, inline titles, and property values. For inline titles and
 properties, assign the command a hotkey in **Settings -> Hotkeys**; the command
@@ -72,12 +72,12 @@ Each menu entry uses its named table.
 
 1. Katakana are normalized to hiragana before romanization. Characters without
    a table entry then remain unchanged.
-2. Obversus inserts an apostrophe after ん when the next kana's romanization
+2. Tsuzuri inserts an apostrophe after ん when the next kana's romanization
    starts with a vowel or y. It uses U+2019 (’) by default, as in the 2025
    Cabinet Notice. To use U+0027 ('), enable customization and select it under
-   **Settings -> Obversus -> Separator after ん**. In the kana text, U+2019 (’)
+   **Settings -> Tsuzuri -> Separator after ん**. In the kana text, U+2019 (’)
    and U+0027 (') are replaced with the selected form, matching the apostrophe
-   Obversus inserts.
+   Tsuzuri inserts.
 3. If っ cannot be used to double the initial consonant of the following kana,
    it remains unchanged.
 4. **Contract long vowels** is on by default. Matching consecutive vowels and
@@ -115,15 +115,9 @@ Each menu entry uses its named table.
   Edition](https://en.wikisource.org/wiki/A_Japanese-English_and_English-Japanese_Dictionary)
 - [各種ローマ字表の比較](https://jgrammar.life.coocan.jp/ja/data/rohmaji2.htm)
 
-Obversus is independent and is not made or endorsed by the Agency for Cultural
+Tsuzuri is independent and is not made or endorsed by the Agency for Cultural
 Affairs. The tables are transcribed and adapted, so errors are possible.
-
-## About the name
-
-_Obversus_ is Latin for "turned toward" (from _obvertere_) and the source of the
-English word _obverse_. It is pronounced ob-VER-sus. The plugin turns your kana
-toward the Latin alphabet.
 
 ## License
 
-Obversus is licensed under the [MIT License](./LICENSE).
+Tsuzuri is licensed under the [MIT License](./LICENSE).
