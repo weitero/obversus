@@ -1,6 +1,6 @@
 {
 	"name": "tsuzuri",
-	"version": "0.13.6",
+	"version": "1.0.0",
 	"description": "Tsuzuri: convert selected kana to romaji in place in Obsidian",
 	"main": "main.js",
 	"type": "module",
