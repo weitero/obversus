@@ -139,8 +139,5 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 
 	//postprocessing
 	const output = normalizeApostrophe(romaji.join(''), o.apostrophe);
-	if (o.capitalize) {
-		return capitalize(output);
-	}
-	return output;
+	return o.capitalize ? capitalize(output) : output;
 }
