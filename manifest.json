@@ -1,9 +1,9 @@
 {
-	"id": "obversus",
-	"name": "Obversus",
+	"id": "tsuzuri",
+	"name": "Tsuzuri",
 	"version": "0.13.6",
 	"minAppVersion": "1.13.0",
-	"description": "Convert selected kana to romaji in place, using the 2025 or 1954 romanization tables.",
+	"description": "Convert selected kana to romaji in place.",
 	"author": "weitero",
 	"authorUrl": "https://github.com/weitero",
 	"fundingUrl": "",

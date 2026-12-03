@@ -25,7 +25,7 @@ export default class KanaRomajiPlugin extends Plugin {
 						item
 							.setTitle(`To romaji - ${getTable(id).label}`)
 							.setIcon('languages')
-							.setSection('obversus')
+							.setSection('tsuzuri')
 							.onClick(() => this.convertInEditor(editor, id)),
 					);
 				}

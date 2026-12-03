@@ -1,7 +1,7 @@
 {
-	"name": "obversus",
+	"name": "tsuzuri",
 	"version": "0.13.6",
-	"description": "Obversus: convert selected kana to romaji in place in Obsidian",
+	"description": "Tsuzuri: convert selected kana to romaji in place in Obsidian",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
