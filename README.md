@@ -11,9 +11,9 @@ runtime dependencies or linguistic analyzers.
 
 ## Examples
 
-- With long-vowel contraction enabled under Kunrei-shiki (2025), both とうり and
-  とおり become tōri; とり becomes tori. Enable customization and turn
-  contraction off to preserve the written vowel sequence.
+- With long-vowel contraction enabled under Kunrei-shiki (2025), とうり becomes
+  touri, とおり becomes tōri, and とり becomes tori. Only とおり contracts here;
+  with customization enabled and contraction off, it becomes toori.
 - Historical spellings are mapped literally: おほ (as in おほみかみ) becomes
   oho, while the modern spelling おお is romanized differently.
 
