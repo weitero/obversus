@@ -31,8 +31,8 @@ export type RomajiTable = Record<string, string>;
 
 function lookup(
 	i: number,
-	table: RomajiTable,
 	kana: string,
+	table: RomajiTable,
 ): { romaji: string; len: number } | null {
 	for (const len of [2, 1]) {
 		const key = kana.slice(i, i + len);
@@ -50,7 +50,7 @@ const CIRCUMFLEX: Record<string, string> = { a: 'â', i: 'î', u: 'û', e: 'ê',
 export type ConvertOptions = Partial<ConvertSettings>;
 
 function convertN(i: number, kana: string, table: RomajiTable, options: ConvertOptions): string {
-	const next = lookup(i, table, kana);
+	const next = lookup(i, kana, table);
 	const consonant = next && options.mBeforeLabial && /^[bpm]/.test(next.romaji) ? 'm' : 'n';
 	const apostrophe = next && /^[aiueoy]/.test(next?.romaji) ? options.apostrophe : '';
 	return consonant + apostrophe;
@@ -62,7 +62,7 @@ function convertSokuon(
 	table: RomajiTable,
 	options: ConvertOptions,
 ): string {
-	const next = lookup(i, table, kana)?.romaji[0];
+	const next = lookup(i, kana, table)?.romaji[0];
 	if (next && !isVowel(next)) {
 		return options.tBeforeCh && next === 'c' ? 't' : next;
 	}
@@ -91,7 +91,7 @@ function convertKanaAt(
 	kana: string,
 	table: RomajiTable,
 ): { romaji: string; len: number } {
-	return lookup(i, table, kana) ?? { romaji: kana[i]!, len: 1 };
+	return lookup(i, kana, table) ?? { romaji: kana[i]!, len: 1 };
 }
 
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
