@@ -7,7 +7,7 @@ import {
 } from './utils';
 
 type LongVowelMark = 'macron' | 'circumflex';
-type Apostrophe = '\u2019' | '\u0027';
+type Apostrophe = '\u2019' | '\u0027'; //’/'
 
 export interface ConvertSettings {
 	contractLongVowels: boolean;
