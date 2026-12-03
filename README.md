@@ -110,3 +110,7 @@ Each menu entry uses its named table.
 
 Obversus is independent and is not made or endorsed by the Agency for Cultural
 Affairs. The tables are transcribed and adapted, so errors are possible.
+
+## License
+
+Obversus is licensed under the [MIT License](./LICENSE).
