@@ -42,6 +42,14 @@ toward the Latin alphabet.
 3. Reload Obsidian, then enable **Obversus** under **Settings -> Community
    plugins**.
 
+### BRAT (beta)
+
+1. Install and enable BRAT from **Settings -> Community plugins**.
+2. Open the command palette and run **BRAT: Add a beta plugin for testing**.
+3. Enter `weitero/obversus` and select **Add Plugin**.
+4. After BRAT confirms installation, refresh the community plugins list if
+   needed, then enable **Obversus**.
+
 ## Usage
 
 In **Settings -> Obversus**, choose the **Default conversion table**. **Convert
