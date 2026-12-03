@@ -17,12 +17,6 @@ runtime dependencies or linguistic analyzers.
 - Historical spellings are mapped literally: おほ (as in おほみかみ) becomes
   oho, while the modern spelling おお is romanized differently.
 
-## About the name
-
-_Obversus_ is Latin for "turned toward" (from _obvertere_) and the source of the
-English word _obverse_. It is pronounced ob-VER-sus. The plugin turns your kana
-toward the Latin alphabet.
-
 ## Privacy
 
 Obversus converts text locally and does not send your notes or other vault data
@@ -123,6 +117,12 @@ Each menu entry uses its named table.
 
 Obversus is independent and is not made or endorsed by the Agency for Cultural
 Affairs. The tables are transcribed and adapted, so errors are possible.
+
+## About the name
+
+_Obversus_ is Latin for "turned toward" (from _obvertere_) and the source of the
+English word _obverse_. It is pronounced ob-VER-sus. The plugin turns your kana
+toward the Latin alphabet.
 
 ## License
 
