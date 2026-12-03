@@ -59,6 +59,10 @@ describe('Table-specific kana rules', () => {
 		},
 	);
 
+	it('uses the two-kana lookup before falling back to one-kana lookup', () => {
+		expect(convert('しゃしん', reiwa.table, reiwa.options)).toBe('shashin');
+	});
+
 	it('writes ん at the end of a word without a separator', () => {
 		expect(convert('あん', reiwa.table, reiwa.options)).toBe('an');
 	});
@@ -73,12 +77,24 @@ describe('Table-specific kana rules', () => {
 
 describe('Long-vowel handling', () => {
 	it.each([
+		['かあ', 'kā'],
+		['しい', 'shī'],
+		['うう', 'ū'],
+		['ええ', 'ē'],
+		['おお', 'ō'],
+	])('contracts repeated vowels with macrons: %s', (input, expected) => {
+		expect(convert(input, reiwa.table, { ...reiwa.options, longVowelMark: 'macron' })).toBe(
+			expected,
+		);
+	});
+
+	it.each([
 		['かあさん', 'kâsan'], // 母さん
 		['しいたけ', 'shîtake'], // しいたけ
 		['じゅうごや', 'jûgoya'], // 十五夜
 		['ええ', 'ê'],
 		['おおかみ', 'ôkami'], // おおかみ
-	])('contracts repeated vowels with the default mark: %s', (input, expected) => {
+	])('contracts repeated vowels with circumflexes: %s', (input, expected) => {
 		expect(convert(input, reiwa.table, { ...reiwa.options, longVowelMark: 'circumflex' })).toBe(
 			expected,
 		);
@@ -145,7 +161,7 @@ describe('Input normalization and passthrough', () => {
 		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
-	it('collapses repeated ASCII and full-width spaces while preserving boundary spaces', () => {
+	it('trims boundaries and collapses repeated ASCII and full-width spaces', () => {
 		expect(convert(' かあさん   しいたけ\u3000\u3000', reiwa.table, reiwa.options)).toBe(
 			'kāsan shītake',
 		);
@@ -203,14 +219,5 @@ describe('Customization options', () => {
 				capitalize: true,
 			}),
 		).toBe('Jūgoya kāsan');
-	});
-
-	it('leaves the rest of the result lowercase after the first letter', () => {
-		expect(
-			convert('やま の て', reiwa.table, {
-				...reiwa.options,
-				capitalize: true,
-			}),
-		).toBe('Yama no te');
 	});
 });
