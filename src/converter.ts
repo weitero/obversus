@@ -49,86 +49,98 @@ const CIRCUMFLEX: Record<string, string> = { a: 'â', i: 'î', u: 'û', e: 'ê',
 
 export type ConvertOptions = Partial<ConvertSettings>;
 
+function convertN(i: number, kana: string, table: RomajiTable, options: ConvertOptions): string {
+	const next = lookup(i, table, kana);
+	const consonant = next && options.mBeforeLabial && /^[bpm]/.test(next.romaji) ? 'm' : 'n';
+	const apostrophe = next && /^[aiueoy]/.test(next?.romaji) ? options.apostrophe : '';
+	return consonant + apostrophe;
+}
+
+function convertSokuon(
+	i: number,
+	kana: string,
+	table: RomajiTable,
+	options: ConvertOptions,
+): string {
+	const next = lookup(i, table, kana)?.romaji[0];
+	if (next && !isVowel(next)) {
+		return options.tBeforeCh && next === 'c' ? 't' : next;
+	}
+	return 'っ';
+}
+
+function convertLongVowel(
+	lastKana: number,
+	ch: string,
+	romaji: string[],
+	options: ConvertOptions,
+): string | null {
+	const prevRomaji = romaji[lastKana];
+	const prevVowel = prevRomaji?.slice(-1) ?? '';
+	if (prevRomaji && isVowel(prevVowel) && (ch === 'ー' || ch === LONG_VOWEL_KANA[prevVowel])) {
+		const markedVowels = options.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
+		return options.contractLongVowels
+			? prevRomaji.slice(0, -1) + markedVowels[prevVowel]
+			: prevRomaji + prevVowel;
+	}
+	return null;
+}
+
+function convertKanaAt(
+	i: number,
+	kana: string,
+	table: RomajiTable,
+): { romaji: string; len: number } {
+	return lookup(i, table, kana) ?? { romaji: kana[i]!, len: 1 };
+}
+
 export function convert(input: string, table: RomajiTable, options: ConvertOptions = {}) {
 	const o = { ...DEFAULT_CONVERT_SETTINGS, ...options };
-	const markedVowels = o.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
 
 	//preprocessing
 	const kana = normalizeSpaces(katakanaToHiragana(input));
 	const romaji: string[] = [];
-	let lastKana = -1;
 
+	//processing
 	let i = 0;
+	let lastKana = -1;
 	while (i < kana.length) {
 		const ch = kana[i]!;
 
 		//撥音
 		if (ch === 'ん') {
-			const next = lookup(i + 1, table, kana);
-			romaji.push(
-				(o.mBeforeLabial && next && /^[bpm]/.test(next.romaji) ? 'm' : 'n') +
-					(next && /^[aiueoy]/.test(next.romaji) ? o.apostrophe : ''),
-			);
-			lastKana = romaji.length - 1;
+			romaji.push(convertN(i + 1, kana, table, o));
 			i += 1;
 			continue;
 		}
 
 		//促音
 		if (ch === 'っ') {
-			const next = lookup(i + 1, table, kana);
-			const firstRomaji = next?.romaji[0];
-			if (firstRomaji && !isVowel(firstRomaji)) {
-				romaji.push(o.tBeforeCh && firstRomaji === 'c' ? 't' : firstRomaji);
-				lastKana = -1;
-				i += 1;
-				continue;
-			}
-		}
-
-		const justConverted = lastKana >= 0 && lastKana === romaji.length - 1;
-		const prevRomaji = justConverted ? romaji[lastKana] : undefined;
-		const prevVowel = prevRomaji?.slice(-1) ?? '';
-
-		//長音符
-		if (ch === 'ー' && prevRomaji && isVowel(prevVowel)) {
-			romaji[lastKana] = o.contractLongVowels
-				? prevRomaji.slice(0, -1) + markedVowels[prevVowel]
-				: prevRomaji + prevVowel;
-			lastKana = -1;
+			romaji.push(convertSokuon(i + 1, kana, table, o));
 			i += 1;
 			continue;
 		}
 
 		//長音
-		if (
-			o.contractLongVowels &&
-			prevRomaji &&
-			isVowel(prevVowel) &&
-			(LONG_VOWEL_KANA[prevVowel] ?? '').includes(ch)
-		) {
-			romaji[lastKana] = prevRomaji.slice(0, -1) + markedVowels[prevVowel];
-			lastKana = -1;
-			i += 1;
-			continue;
+		if (romaji.length > 0 && lastKana === romaji.length - 1) {
+			const l = convertLongVowel(lastKana, ch, romaji, o);
+			if (l !== null) {
+				romaji[lastKana] = l;
+				i += 1;
+				continue;
+			}
 		}
 
-		const m = lookup(i, table, kana);
-		if (m) {
-			romaji.push(m.romaji);
-			lastKana = romaji.length - 1;
-			i += m.len;
-			continue;
-		}
-
-		romaji.push(ch);
-		i += 1;
+		const m = convertKanaAt(i, kana, table);
+		romaji.push(m.romaji);
+		lastKana = romaji.length - 1;
+		i += m.len;
 	}
 
 	//postprocessing
-	const res = normalizeApostrophe(romaji.join(''), o.apostrophe);
+	const output = normalizeApostrophe(romaji.join(''), o.apostrophe);
 	if (o.capitalize) {
-		return capitalize(res);
+		return capitalize(output);
 	}
-	return res;
+	return output;
 }
