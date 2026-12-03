@@ -11,9 +11,9 @@ runtime dependencies or linguistic analyzers.
 
 ## Examples
 
-- With long-vowel contraction enabled, とうり, とおり, and とり become
-  touri, tōri (or tôri), and tori. The first two may sound alike, but
-  their output preserves the kana spelling.
+- With long-vowel contraction enabled under Kunrei-shiki (2025), both とうり and
+  とおり become tōri; とり becomes tori. Enable customization and turn
+  contraction off to preserve the written vowel sequence.
 - Historical spellings are mapped literally: おほ (as in おほみかみ) becomes
   oho, while the modern spelling おお is romanized differently.
 
@@ -44,9 +44,9 @@ toward the Latin alphabet.
 
 ## Usage
 
-In **Settings -> Obversus**, choose the **Default conversion table**.
-**Convert selection to romaji** uses this table and is available for selections
-in the note editor, inline titles, and property values. For inline titles and
+In **Settings -> Obversus**, choose the **Default conversion table**. **Convert
+selection to romaji** uses this table and is available for selections in the
+note editor, inline titles, and property values. For inline titles and
 properties, assign the command a hotkey in **Settings -> Hotkeys**; the command
 palette may move focus away from the selection.
 
@@ -63,15 +63,15 @@ Each menu entry uses its named table.
 
 ## Plugin-specific romanization rules
 
-1. Katakana are normalized to hiragana before romanization. Characters without
-   a table entry then remain unchanged, so unsupported katakana appears as
+1. Katakana are normalized to hiragana before romanization. Characters without a
+   table entry then remain unchanged, so unsupported katakana appears as
    hiragana.
 2. Obversus inserts an apostrophe after ん when the next kana's romanization
    starts with a vowel or y. It uses U+2019 (’) by default, as in the 2025
    Cabinet Notice. To use U+0027 ('), enable customization and select it under
-   **Settings -> Obversus -> Separator after ん**. In the kana text, U+2019 (’),
-   U+0027 ('), and U+02BC (ʼ) are replaced with the selected form, matching the
-   apostrophe Obversus inserts.
+   **Settings -> Obversus -> Separator after ん**. In the kana text, U+2019 (’)
+   and U+0027 (') are replaced with the selected form, matching the apostrophe
+   Obversus inserts.
 3. If っ cannot be used to double the initial consonant of the following kana,
    it remains unchanged.
 4. **Contract long vowels** is on by default. Matching consecutive vowels and
@@ -80,11 +80,13 @@ Each menu entry uses its named table.
    for the other tables. With customization enabled, change the mark under
    **Long vowel mark** or turn off contraction to keep the vowels expanded.
    Different vowels do not contract. If ー has no preceding vowel to lengthen,
-   it remains unchanged.
+   it remains unchanged. Customization also lets you use t instead of c for っ
+   before ch, and m instead of n for ん before b, p, or m.
 5. Any unchanged character between vowels prevents contraction.
-6. Runs of ASCII and full-width spaces collapse into one ASCII space.
-7. Capitalization is off by default. When enabled, only the first
-   non-whitespace character in the result is capitalized.
+6. Leading and trailing spaces are trimmed, and runs of ASCII and full-width
+   spaces collapse into one ASCII space.
+7. Capitalization is off by default. When enabled, only the first character in
+   the result is capitalized.
 
 ## Known limits
 
@@ -96,10 +98,14 @@ Each menu entry uses its named table.
 
 ## Sources
 
-- Agency for Cultural Affairs, [ローマ字のつづり方（令和7年12月22日内閣告示）](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html)
-- Agency for Cultural Affairs, [【旧】ローマ字のつづり方](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html)
-- Japanese Wikipedia: [日本式ローマ字](https://ja.wikipedia.org/wiki/日本式ローマ字) and [ヘボン式ローマ字](https://ja.wikipedia.org/wiki/ヘボン式ローマ字)
-- [A Japanese-English and English-Japanese Dictionary, Seventh Edition](https://en.wikisource.org/wiki/A_Japanese-English_and_English-Japanese_Dictionary)
+- Agency for Cultural Affairs, [ローマ字のつづり方（令和7年12月22日内閣告
+  示）](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html)
+- Agency for Cultural Affairs, [【旧】ローマ字のつづり
+  方](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html)
+- Japanese Wikipedia: [日本式ローマ字](https://ja.wikipedia.org/wiki/日本式ロー
+  マ字) and [ヘボン式ローマ字](https://ja.wikipedia.org/wiki/ヘボン式ローマ字)
+- [A Japanese-English and English-Japanese Dictionary, Seventh
+  Edition](https://en.wikisource.org/wiki/A_Japanese-English_and_English-Japanese_Dictionary)
 - [各種ローマ字表の比較](https://jgrammar.life.coocan.jp/ja/data/rohmaji2.htm)
 
 Obversus is independent and is not made or endorsed by the Agency for Cultural
