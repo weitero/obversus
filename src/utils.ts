@@ -24,5 +24,5 @@ export function capitalize(s: string): string {
 }
 
 export function isVowel(ch: string): boolean {
-	return ch.length === 1 && 'aiueo'.includes(ch);
+	return /^[aiueo]$/.test(ch);
 }
