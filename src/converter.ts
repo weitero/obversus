@@ -8,12 +8,13 @@ import {
 } from './utils';
 
 type LongVowelMark = 'macron' | 'circumflex';
+type CapitalizationMode = 'name' | 'first' | 'none';
 type Apostrophe = '\u2019' | '\u0027'; //’/'
 
 export interface ConvertSettings {
 	contractLongVowels: boolean;
 	longVowelMark: LongVowelMark;
-	capitalize: boolean;
+	capitalize: CapitalizationMode;
 	apostrophe: Apostrophe;
 	tBeforeCh: boolean;
 	mBeforeLabial: boolean;
@@ -22,7 +23,7 @@ export interface ConvertSettings {
 export const DEFAULT_CONVERT_SETTINGS: ConvertSettings = {
 	contractLongVowels: true,
 	longVowelMark: 'macron',
-	capitalize: false,
+	capitalize: 'none',
 	apostrophe: '\u2019',
 	tBeforeCh: false,
 	mBeforeLabial: false,
@@ -140,5 +141,5 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 
 	//postprocessing
 	const output = normalizeApostrophe(romaji.join(''), o.apostrophe);
-	return o.capitalize ? capitalize(output) : output;
+	return o.capitalize !== 'none' ? capitalize(output, o.capitalize) : output;
 }

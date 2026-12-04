@@ -114,11 +114,16 @@ export class RomajiSettingTab extends PluginSettingTab {
 				},
 			},
 			{
-				name: 'Capitalize first letter',
-				desc: 'Uppercase the first non-whitespace character in the result.',
+				name: 'Capitalization',
+				desc: 'Choose a capitalization style.',
 				control: {
-					type: 'toggle',
+					type: 'dropdown',
 					key: 'capitalize',
+					options: {
+						name: 'Treat as a proper name (Ô no Yasumaro)',
+						first: 'Capitalize first character only (Ô no yasumaro)',
+						none: 'Keep lowercase (ô no yasumaro)',
+					},
 					disabled: () => !this.plugin.settings.customizationEnabled,
 				},
 			},

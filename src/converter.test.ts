@@ -220,12 +220,31 @@ describe('Customization options', () => {
 		);
 	});
 
-	it('capitalizes only the first letter of the result', () => {
+	it.each([
+		['じゅうごや かあさん', 'Jūgoya kāsan'],
+		['の かあさん', 'No kāsan'],
+	])('first mode capitalizes only the result’s first character: %s', (input, expected) => {
+		expect(convert(input, reiwa.table, { ...reiwa.options, capitalize: 'first' })).toBe(
+			expected,
+		);
+	});
+
+	it.each([
+		['じゅうごや かあさん', 'Jūgoya Kāsan'],
+		['の かあさん', 'No Kāsan'],
+		['かあさん の かあさん', 'Kāsan no Kāsan'],
+	])(
+		'name mode capitalizes the first word and excludes later "no" words: %s',
+		(input, expected) => {
+			expect(convert(input, reiwa.table, { ...reiwa.options, capitalize: 'name' })).toBe(
+				expected,
+			);
+		},
+	);
+
+	it('none mode leaves the result lowercase', () => {
 		expect(
-			convert('じゅうごや かあさん', reiwa.table, {
-				...reiwa.options,
-				capitalize: true,
-			}),
-		).toBe('Jūgoya kāsan');
+			convert('じゅうごや かあさん', reiwa.table, { ...reiwa.options, capitalize: 'none' }),
+		).toBe('jūgoya kāsan');
 	});
 });
