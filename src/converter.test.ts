@@ -16,13 +16,14 @@ const hepburn = getTable('hepburn');
  * - Partition input by empty, whitespace, hiragana, katakana, and unmapped text.
  * - Check defaults and both sides of the configurable conversion options.
  */
-describe('Table-specific kana rules', () => {
+describe('Kana conversion rules', () => {
+	// Checks how each table writes ん before b.
 	it.each([
-		['Reiwa', reiwa, 'shinbun'],
-		['Showa 1', showa1, 'sinbun'],
-		['Showa 2', showa2, 'shinbun'],
+		['Kunrei-shiki (2025)', reiwa, 'shinbun'], //新聞
+		['Kunrei-shiki (1954) Table 1', showa1, 'sinbun'],
+		['Kunrei-shiki (1954) Table 2', showa2, 'shinbun'],
 		['Nihon-shiki', nihon, 'sinbun'],
-		['Hepburn', hepburn, 'shimbun'],
+		['Hepburn-style', hepburn, 'shimbun'],
 	] as [string, ReturnType<typeof getTable>, string][])(
 		'%s applies its table settings to ん before b',
 		(_name, settings, expected) => {
@@ -30,17 +31,18 @@ describe('Table-specific kana rules', () => {
 		},
 	);
 
+	// Checks each table's spelling of っ before ch and sh.
 	it.each([
-		['Reiwa', reiwa, 'にっちょく', 'nicchoku'],
-		['Showa 1', showa1, 'にっちょく', 'nittyoku'],
-		['Showa 2', showa2, 'にっちょく', 'nicchoku'],
+		['Kunrei-shiki (2025)', reiwa, 'にっちょく', 'nicchoku'], //日直
+		['Kunrei-shiki (1954) Table 1', showa1, 'にっちょく', 'nittyoku'],
+		['Kunrei-shiki (1954) Table 2', showa2, 'にっちょく', 'nicchoku'],
 		['Nihon-shiki', nihon, 'にっちょく', 'nittyoku'],
-		['Hepburn', hepburn, 'にっちょく', 'nitchoku'],
-		['Reiwa', reiwa, 'ざっし', 'zasshi'],
-		['Showa 1', showa1, 'ざっし', 'zassi'],
-		['Showa 2', showa2, 'ざっし', 'zasshi'],
+		['Hepburn-style', hepburn, 'にっちょく', 'nitchoku'],
+		['Kunrei-shiki (2025)', reiwa, 'ざっし', 'zasshi'], //雑誌
+		['Kunrei-shiki (1954) Table 1', showa1, 'ざっし', 'zassi'],
+		['Kunrei-shiki (1954) Table 2', showa2, 'ざっし', 'zasshi'],
 		['Nihon-shiki', nihon, 'ざっし', 'zassi'],
-		['Hepburn', hepburn, 'ざっし', 'zasshi'],
+		['Hepburn-style', hepburn, 'ざっし', 'zasshi'],
 	] as [string, ReturnType<typeof getTable>, string, string][])(
 		'%s converts っ in %s as required by its table',
 		(_name, settings, input, expected) => {
@@ -48,10 +50,11 @@ describe('Table-specific kana rules', () => {
 		},
 	);
 
+	// Checks apostrophe insertion after ん before a vowel or y.
 	it.each([
-		['Reiwa', reiwa, 'たんい', 'tan’i'],
+		['Reiwa', reiwa, 'たんい', 'tan’i'], //単位
 		['Hepburn', hepburn, 'たんい', 'tan’i'],
-		['Reiwa', reiwa, 'とんや', 'ton’ya'],
+		['Reiwa', reiwa, 'とんや', 'ton’ya'], //問屋
 		['Hepburn', hepburn, 'とんや', 'ton’ya'],
 	] as [string, ReturnType<typeof getTable>, string, string][])(
 		'%s separates ん before a vowel or y in %s',
@@ -60,47 +63,51 @@ describe('Table-specific kana rules', () => {
 		},
 	);
 
-	it('uses the two-kana lookup before falling back to one-kana lookup', () => {
-		expect(convert('しゃしん', reiwa.table, reiwa.options)).toBe('shashin');
+	// Covers two-kana lookup priority and word-final ん behavior.
+	it.each([
+		['two-kana lookup before one-kana fallback', 'しゃしん', 'shashin'], //写真
+		['ん at the end of a word without a separator', 'てっぱん', 'teppan'], //鉄板
+	])('%s: %s converts to %s', (_case, input, expected) => {
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
-	it('writes ん at the end of a word without a separator', () => {
-		expect(convert('あん', reiwa.table, reiwa.options)).toBe('an');
-	});
-
+	// Verifies っ stays literal when the next character cannot be doubled.
 	it.each([
 		['っあ', 'っa'],
-		['っゔ', 'っゔ'],
+		['っぁ', 'っぁ'],
 	])('preserves っ when it cannot double the next sound: %s', (input, expected) => {
 		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 });
 
 describe('Long-vowel handling', () => {
+	// Exercises contraction for each repeated vowel using macrons.
 	it.each([
-		['かあ', 'kā'],
-		['しい', 'shī'],
-		['うう', 'ū'],
-		['ええ', 'ē'],
-		['おお', 'ō'],
+		['まあ', 'mā'],
+		['かわいい', 'kawaī'],
+		['ふうりゅう', 'fūryū'], //風流
+		['ねえさん', 'nēsan'], //姉さん
+		['ほおずき', 'hōzuki'],
 	])('contracts repeated vowels with macrons: %s', (input, expected) => {
 		expect(convert(input, reiwa.table, { ...reiwa.options, longVowelMark: 'macron' })).toBe(
 			expected,
 		);
 	});
 
+	// Exercises contraction for each repeated vowel using circumflexes.
 	it.each([
 		['かあさん', 'kâsan'], // 母さん
-		['しいたけ', 'shîtake'], // しいたけ
+		['しいたけ', 'shîtake'],
 		['じゅうごや', 'jûgoya'], // 十五夜
 		['ええ', 'ê'],
-		['おおかみ', 'ôkami'], // おおかみ
+		['おおかみ', 'ôkami'],
 	])('contracts repeated vowels with circumflexes: %s', (input, expected) => {
 		expect(convert(input, reiwa.table, { ...reiwa.options, longVowelMark: 'circumflex' })).toBe(
 			expected,
 		);
 	});
 
+	// Verifies each table applies its configured long-vowel mark.
 	it.each([
 		['Reiwa', reiwa, 'kāsan'],
 		['Showa 1', showa1, 'kâsan'],
@@ -114,6 +121,7 @@ describe('Long-vowel handling', () => {
 		},
 	);
 
+	// Checks that unlike adjacent vowels are not contracted.
 	it.each([
 		['とうほく', 'touhoku'], // 東北
 		['ていえん', 'teien'], // 庭園
@@ -121,40 +129,59 @@ describe('Long-vowel handling', () => {
 		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
-	it('uses the default conversion options when none are provided', () => {
-		expect(convert('かあさん', reiwa.table)).toBe('kāsan');
+	// Confirms convert uses its own defaults when Showa 1 options are omitted.
+	it.each([['かあさん', 'kāsan']])(
+		'uses converter defaults with the Showa 1 table when options are omitted',
+		(input, expected) => {
+			expect(convert(input, showa1.table)).toBe(expected);
+		},
+	);
+
+	// Checks contraction of the katakana long-vowel mark.
+	it.each([['ラーメン', 'rāmen']])(
+		'contracts the katakana long-vowel mark in %s',
+		(input, expected) => {
+			expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
+		},
+	);
+
+	// Verifies disabling contraction expands repeated vowels and ー.
+	it.each([
+		['かあさん', 'kaasan'],
+		['ラーメン', 'raamen'],
+	])('keeps vowels expanded when contraction is disabled: %s', (input, expected) => {
+		expect(convert(input, reiwa.table, { ...reiwa.options, contractLongVowels: false })).toBe(
+			expected,
+		);
 	});
 
-	it('contracts the katakana long-vowel mark', () => {
-		expect(convert('ラーメン', reiwa.table, reiwa.options)).toBe('rāmen');
+	// Covers long-vowel marks without a preceding vowel and after a consonant.
+	it.each([
+		['ーかあさん', 'ーkāsan'],
+		['んー', 'nー'],
+	])('preserves a long-vowel mark at this boundary: %s', (input, expected) => {
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
-	it('keeps repeated vowels when contraction is disabled', () => {
-		expect(
-			convert('かあさん', reiwa.table, { ...reiwa.options, contractLongVowels: false }),
-		).toBe('kaasan');
-	});
-
-	it('writes the katakana long-vowel mark as two vowels when contraction is disabled', () => {
-		expect(
-			convert('ラーメン', reiwa.table, { ...reiwa.options, contractLongVowels: false }),
-		).toBe('raamen');
-	});
-
-	it('preserves a long-vowel mark without a preceding vowel', () => {
-		expect(convert('ーかあさん', reiwa.table, reiwa.options)).toBe('ーkāsan');
-	});
-
-	it('preserves a long-vowel mark after a consonant', () => {
-		expect(convert('んー', reiwa.table, reiwa.options)).toBe('nー');
-	});
+	// Checks that an unmapped kana blocks vowel contraction across it.
+	it.each([['あぁあ', 'aぁa']])(
+		'does not contract vowels across an unmapped kana in %s',
+		(input, expected) => {
+			expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
+		},
+	);
 });
 
 describe('Input normalization and passthrough', () => {
-	it('returns empty input unchanged', () => {
-		expect(convert('', reiwa.table, reiwa.options)).toBe('');
+	// Covers empty and whitespace-only input boundaries.
+	it.each([
+		['', ''],
+		['  \u3000  ', ''],
+	])('normalizes empty and whitespace-only input: %j', (input, expected) => {
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
+	// Verifies katakana is converted through its hiragana equivalents.
 	it.each([
 		['リンゴ', 'ringo'],
 		['ネコ', 'neko'],
@@ -162,34 +189,38 @@ describe('Input normalization and passthrough', () => {
 		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
-	it('trims boundaries and collapses repeated ASCII and full-width spaces', () => {
-		expect(convert(' かあさん   しいたけ\u3000\u3000', reiwa.table, reiwa.options)).toBe(
-			'kāsan shītake',
-		);
-	});
+	// Checks trimming and collapsing ASCII and full-width space runs.
+	it.each([[' かんぱい   ぎんざ\u3000\u3000', 'kanpai ginza']])(
+		'trims and collapses spaces in %j',
+		(input, expected) => {
+			expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
+		},
+	);
 
-	it('preserves kana without a mapping and other non-kana text', () => {
-		expect(convert('ゔABC!?', reiwa.table, reiwa.options)).toBe('ゔABC!?');
-	});
+	// Ensures unmapped kana and other text pass through unchanged.
+	it.each([['ぁABC!?', 'ぁABC!?']])(
+		'preserves unmapped kana and non-kana text in %j',
+		(input, expected) => {
+			expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
+		},
+	);
 
+	// Verifies full-width and mixed hyphen runs normalize to ASCII hyphens.
 	it.each([
 		['あ－い', 'a-i'],
 		['あ－－--い', 'a-i'],
 	])('normalizes hyphens in %s', (input, expected) => {
 		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
-
-	it('does not contract vowels across an unmapped kana', () => {
-		expect(convert('あゔあ', reiwa.table, reiwa.options)).toBe('aゔa');
-	});
 });
 
 describe('Customization options', () => {
+	// Checks both values of the t-before-ch option.
 	it.each([
 		[false, 'maccha'],
 		[true, 'matcha'],
 	] as [boolean, string][])(
-		'tBeforeCh=%s changes the spelling of まっちゃ',
+		'tBeforeCh=%s changes the spelling of まっちゃ', //抹茶
 		(tBeforeCh, expected) => {
 			expect(convert('まっちゃ', reiwa.table, { ...reiwa.options, tBeforeCh })).toBe(
 				expected,
@@ -197,9 +228,10 @@ describe('Customization options', () => {
 		},
 	);
 
+	// Verifies m-before-labial applies before b, p, and m.
 	it.each([
-		['しんぶん', 'shimbun'],
-		['かんぱい', 'kampai'],
+		['しんぶん', 'shimbun'], //新聞
+		['かんぱい', 'kampai'], //乾杯
 		['あんまん', 'amman'],
 	])('uses m before b, p, or m: %s', (input, expected) => {
 		expect(convert(input, reiwa.table, { ...reiwa.options, mBeforeLabial: true })).toBe(
@@ -207,6 +239,7 @@ describe('Customization options', () => {
 		);
 	});
 
+	// Checks both supported apostrophe separators after ん.
 	it.each([
 		['’', 'tan’i'],
 		["'", "tan'i"],
@@ -214,37 +247,29 @@ describe('Customization options', () => {
 		expect(convert('たんい', reiwa.table, { ...reiwa.options, apostrophe })).toBe(expected);
 	});
 
-	it('normalizes an existing apostrophe to the selected separator', () => {
-		expect(convert('こ’うた', reiwa.table, { ...reiwa.options, apostrophe: "'" })).toBe(
-			"ko'uta",
-		);
+	// Ensures existing apostrophe runs normalize to the selected separator.
+	it.each([
+		['こ’うた', "ko'uta"],
+		['こ’’うた', "ko'uta"],
+		["こ’'うた", "ko'uta"],
+	])('normalizes an existing apostrophe in %s', (input, expected) => {
+		expect(convert(input, reiwa.table, { ...reiwa.options, apostrophe: "'" })).toBe(expected);
 	});
 
+	// Exercises proper-name, first-character, and lowercase capitalization modes.
 	it.each([
-		['じゅうごや かあさん', 'Jūgoya kāsan'],
-		['の かあさん', 'No kāsan'],
-	])('first mode capitalizes only the result’s first character: %s', (input, expected) => {
-		expect(convert(input, reiwa.table, { ...reiwa.options, capitalize: 'first' })).toBe(
-			expected,
-		);
-	});
-
-	it.each([
-		['じゅうごや かあさん', 'Jūgoya Kāsan'],
-		['の かあさん', 'No Kāsan'],
-		['かあさん の かあさん', 'Kāsan no Kāsan'],
-	])(
-		'name mode capitalizes the first word and excludes later "no" words: %s',
-		(input, expected) => {
-			expect(convert(input, reiwa.table, { ...reiwa.options, capitalize: 'name' })).toBe(
+		['first', 'おお の やすまろ', 'Ō no yasumaro'], //太安万侶
+		['name', 'の', 'No'],
+		['name', 'おお の やすまろ', 'Ō no Yasumaro'],
+		['name', 'つる が じょう', 'Tsuru ga Jou'], //鶴ヶ城
+		['name', 'あま つ かみ', 'Ama tsu Kami'], //天つ神
+		['none', 'おお の やすまろ', 'ō no yasumaro'],
+	] as ['first' | 'name' | 'none', string, string][])(
+		'%s capitalization mode converts %s',
+		(mode, input, expected) => {
+			expect(convert(input, reiwa.table, { ...reiwa.options, capitalize: mode })).toBe(
 				expected,
 			);
 		},
 	);
-
-	it('none mode leaves the result lowercase', () => {
-		expect(
-			convert('じゅうごや かあさん', reiwa.table, { ...reiwa.options, capitalize: 'none' }),
-		).toBe('jūgoya kāsan');
-	});
 });
