@@ -70,14 +70,13 @@ Each menu entry uses its named table.
 
 ## Plugin-specific romanization rules
 
-1. Katakana are normalized to hiragana before romanization. Characters without
-   a table entry then remain unchanged.
+1. Katakana are normalized to hiragana before romanization. Characters without a
+   table entry then remain unchanged.
 2. Tsuzuri inserts an apostrophe after ん when the next kana's romanization
    starts with a vowel or y. It uses U+2019 (’) by default, as in the 2025
    Cabinet Notice. To use U+0027 ('), enable customization and select it under
-   **Settings -> Tsuzuri -> Separator after ん**. In the kana text, U+2019 (’)
-   and U+0027 (') are replaced with the selected form, matching the apostrophe
-   Tsuzuri inserts.
+   **Settings -> Tsuzuri -> Separator after ん**. Existing U+2019 (’) and U+0027
+   (') apostrophes in the result are also normalized to the selected form.
 3. If っ cannot be used to double the initial consonant of the following kana,
    it remains unchanged.
 4. **Contract long vowels** is on by default. Matching consecutive vowels and
@@ -106,14 +105,10 @@ Each menu entry uses its named table.
 
 ## Sources
 
-- Agency for Cultural Affairs, [ローマ字のつづり方（令和7年12月22日内閣告
-  示）](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html)
-- Agency for Cultural Affairs, [【旧】ローマ字のつづり
-  方](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html)
-- Japanese Wikipedia: [日本式ローマ字](https://ja.wikipedia.org/wiki/日本式ロー
-  マ字) and [ヘボン式ローマ字](https://ja.wikipedia.org/wiki/ヘボン式ローマ字)
-- [A Japanese-English and English-Japanese Dictionary, Seventh
-  Edition](https://en.wikisource.org/wiki/A_Japanese-English_and_English-Japanese_Dictionary)
+- Agency for Cultural Affairs, [ローマ字のつづり方（令和7年12月22日内閣告示）](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html)
+- Agency for Cultural Affairs, [【旧】ローマ字のつづり方](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html)
+- Japanese Wikipedia: [日本式ローマ字](https://ja.wikipedia.org/wiki/日本式ローマ字) and [ヘボン式ローマ字](https://ja.wikipedia.org/wiki/ヘボン式ローマ字)
+- [A Japanese-English and English-Japanese Dictionary, Seventh Edition](https://en.wikisource.org/wiki/A_Japanese-English_and_English-Japanese_Dictionary)
 - [各種ローマ字表の比較](https://jgrammar.life.coocan.jp/ja/data/rohmaji2.htm)
 
 Tsuzuri is independent and is not made or endorsed by the Agency for Cultural
