@@ -1,5 +1,10 @@
 # Tsuzuri (Obsidian plugin)
 
+[![Latest release](https://img.shields.io/github/v/release/weitero/tsuzuri?label=latest%20release)](https://github.com/weitero/tsuzuri/releases/latest)
+![Minimum Obsidian version](https://img.shields.io/badge/Obsidian-1.13.0%2B-7C3AED?logo=obsidian&logoColor=white)
+[![Build and lint](https://github.com/weitero/tsuzuri/actions/workflows/lint.yml/badge.svg)](https://github.com/weitero/tsuzuri/actions/workflows/lint.yml)
+[![License](https://img.shields.io/github/license/weitero/tsuzuri)](https://github.com/weitero/tsuzuri/blob/master/LICENSE)
+
 Select kana and run **Convert selection to romaji** to replace the selection
 with a Latin-letter rendering of the written kana.
 
