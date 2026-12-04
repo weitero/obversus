@@ -3,6 +3,7 @@ import {
 	isVowel,
 	katakanaToHiragana,
 	normalizeApostrophe,
+	normalizeHyphen,
 	normalizeSpaces,
 } from './utils';
 
@@ -98,7 +99,7 @@ export function convert(input: string, table: RomajiTable, options: ConvertOptio
 	const o = { ...DEFAULT_CONVERT_SETTINGS, ...options };
 
 	//preprocessing
-	const kana = normalizeSpaces(katakanaToHiragana(input));
+	const kana = normalizeHyphen(normalizeSpaces(katakanaToHiragana(input)));
 	const romaji: string[] = [];
 
 	//processing

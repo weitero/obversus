@@ -12,6 +12,7 @@ const hepburn = getTable('hepburn');
  * Testing strategy:
  * - Cover table-dependent ん and っ spellings across all conversion tables.
  * - Cover each long-vowel mark, repeated and non-repeated vowels, and ー boundaries.
+ * - Cover full-width and repeated hyphen normalization.
  * - Partition input by empty, whitespace, hiragana, katakana, and unmapped text.
  * - Check defaults and both sides of the configurable conversion options.
  */
@@ -169,6 +170,13 @@ describe('Input normalization and passthrough', () => {
 
 	it('preserves kana without a mapping and other non-kana text', () => {
 		expect(convert('ゔABC!?', reiwa.table, reiwa.options)).toBe('ゔABC!?');
+	});
+
+	it.each([
+		['あ－い', 'a-i'],
+		['あ－－--い', 'a-i'],
+	])('normalizes hyphens in %s', (input, expected) => {
+		expect(convert(input, reiwa.table, reiwa.options)).toBe(expected);
 	});
 
 	it('does not contract vowels across an unmapped kana', () => {
