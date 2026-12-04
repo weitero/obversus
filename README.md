@@ -92,8 +92,8 @@ Each menu entry uses its named table.
 6. Leading and trailing spaces are trimmed, and runs of ASCII and full-width
    spaces collapse into one ASCII space. Runs of full-width (－) and ASCII (-)
    hyphens collapse into one ASCII hyphen.
-7. Capitalization is off by default. When enabled, only the first character in
-   the result is capitalized.
+7. Capitalization is off by default. With customization enabled, choose
+   proper-name style, first character only, or lowercase.
 
 ## Known limits
 
