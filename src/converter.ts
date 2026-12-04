@@ -77,8 +77,8 @@ function convertLongVowel(
 	romaji: string[],
 	options: ConvertOptions,
 ): string | null {
-	const prevRomaji = romaji[lastKana];
-	const prevVowel = prevRomaji?.slice(-1) ?? '';
+	const prevRomaji = romaji[lastKana]!;
+	const prevVowel = prevRomaji.slice(-1);
 	if (prevRomaji && isVowel(prevVowel) && (ch === 'ー' || ch === LONG_VOWEL_KANA[prevVowel])) {
 		const markedVowels = options.longVowelMark === 'macron' ? MACRON : CIRCUMFLEX;
 		return options.contractLongVowels
