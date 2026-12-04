@@ -1,12 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import { convert } from './converter';
 import { getTable } from './tables';
+import { containsKana } from './utils';
 
 const reiwa = getTable('reiwa');
 const showa1 = getTable('showa1');
 const showa2 = getTable('showa2');
 const nihon = getTable('nihon');
 const hepburn = getTable('hepburn');
+
+describe('Kana detection', () => {
+	it.each([
+		['ひらがな', true],
+		['カタカナ', true],
+		['漢字とかな', true],
+		['romaji and 漢字', false],
+		['漢字', false],
+		['', false],
+	])('containsKana(%j) returns %s', (input, expected) => {
+		expect(containsKana(input)).toBe(expected);
+	});
+});
 
 /*
  * Testing strategy:
