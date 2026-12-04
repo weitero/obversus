@@ -90,8 +90,8 @@ Each menu entry uses its named table.
    before ch, and m instead of n for ん before b, p, or m.
 5. Any unchanged character between vowels prevents contraction.
 6. Leading and trailing spaces are trimmed, and runs of ASCII and full-width
-   spaces collapse into one ASCII space. Runs of full-width (－) and ASCII (-)
-   hyphens collapse into one ASCII hyphen.
+   spaces collapse into one ASCII space. Runs of U+FF0D (－) and U+002D (-)
+   collapse into one U+002D (-).
 7. Capitalization is off by default. With customization enabled, choose
    proper-name style, first character only, or lowercase.
 
